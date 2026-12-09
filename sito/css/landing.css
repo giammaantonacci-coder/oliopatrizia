@@ -288,3 +288,11 @@ h1 span,h2 span{font-weight:300}
 .pz .pcard li em{background:var(--c);color:var(--v)}
 .pz .lnk{color:var(--c)}
 .pz .btn:focus-visible,.pz .lnk:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+
+/* Footer verde oliva con logo a tutta larghezza */
+.foot.fv{background:var(--v);color:var(--c);border-top:0}
+.foot.fv .biglogo{display:block;width:100%;height:auto;margin-top:clamp(50px,6vw,90px)}
+.foot.fv .cols{margin-top:clamp(30px,4vw,50px);padding-top:24px;border-top:1px solid rgba(243,238,227,.25)}
+.foot.fv .base{border-top-color:rgba(243,238,227,.25)}
+.foot.fv .credit{opacity:.75}
+.foot.fv a:focus-visible{outline:2px solid var(--c);outline-offset:3px}

@@ -83,6 +83,11 @@ for k, t in T.items():
     s = sub1(s, r'\n</main>', faq + '\n</main>')
     s = sub1(s, r'(<li><a href="#ordina">[^<]*</a></li>)', lambda m: m.group(1) + f'<li><a href="#faq">{t["faq_nav"]}</a></li>')
 
+    # 6. Footer verde con logo grande da margine a margine
+    s = sub1(s, r'<footer class="foot">', '<footer class="foot fv">')
+    s = sub1(s, r'(<div class="cols">\s*)<a href="[^"]+"><img src="assets/img/logo-patrizia-latta.svg"[^>]*></a>\s*',
+             lambda m: '<img class="biglogo" src="assets/img/logo-patrizia-latta-crema.svg" alt="Patrizia" width="1200" height="311" loading="lazy">\n  ' + m.group(1))
+
     # FAB lingua tra le pagine di prova; script del selettore
     if not LIVE:
         s = s.replace('href="landing.html" lang="it"', f'href="{"prova-generale.html"}" lang="it"')
