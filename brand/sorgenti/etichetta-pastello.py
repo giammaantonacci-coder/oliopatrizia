@@ -112,6 +112,21 @@ def label_a_full(uid='af', base=1125.7):
     g += ill('patrizia-mani', 310, base - (vb[3] - 4) * k, w, uid=uid + 'p', col=V)   # base del disegno = base del logo
     return g
 
+HW, HH = 1330, 700                       # versione orizzontale: 133 x 70 mm
+
+def label_h(uid='h', base=620):
+    """Orizzontale: logo in alto a sinistra, denominazione e origine in basso a sinistra,
+    Patrizia a destra. Le basi di testo e illustrazione stanno sulla stessa linea."""
+    g = f'<rect width="{HW}" height="{HH}" fill="{C}"/>'
+    g += logo(70, 74, 720, V, evo_gap=90)
+    g += f'<line x1="70" y1="452" x2="790" y2="452" stroke="{V}" stroke-width="3"/>'
+    g += txt('EXTRA VERGINE DI OLIVA', 70, 538, 40, V, 'U600', 1)
+    g += txt('100% ITALIANO', 70, base, 30, V, 'U600', 1)
+    vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(os.path.join(ILL, 'patrizia-mani.svg')).read()).group(1).split()]
+    w = 440; k = w / vb[2]
+    g += ill('patrizia-mani', 840, base - (vb[3] - 4) * k, w, uid=uid + 'p', col=V)
+    return g
+
 def label_b(uid='b'):
     """B · Patrizia: calce, logo orizzontale in alto, Patrizia grande al centro, fascia ocra in basso."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
@@ -236,4 +251,6 @@ fr = head.replace('Etichetta · tre proposte', 'Etichetta A · fronte e retro').
 pair = lambda lab, uid: f'<div class="pair" style="justify-content:center">{flat(lab, 330)}{bottle(lab.replace("filter id=\"", "filter id=\"z"+uid).replace("url(#", "url(#z"+uid), "z"+uid, 270)}</div>'
 open(os.path.join(OUT, 'etichetta-a-fronte-retro.html'), 'w').write(fr + f'<div class="col"><h2>Fronte</h2><p>Logo verticale, denominazione, origine, formato.</p>{pair(label_a("F"), "f")}</div><div class="col"><h2>Retro</h2><p>Racconto, diciture di legge, valori nutrizionali, lotto, scadenza, raccolta differenziata.</p>{pair(label_back("R"), "r")}</div></div></div></body></html>')
 open(os.path.join(OUT, 'etichetta-a-fronte-completa.svg'), 'w').write(flat(label_a_full(), LW).replace('width="700"', 'width="70mm" height="133mm"', 1))
+open(os.path.join(OUT, 'etichetta-orizzontale.svg'), 'w').write(
+    f'<svg viewBox="0 0 {HW} {HH}" width="133mm" height="70mm" xmlns="http://www.w3.org/2000/svg">{label_h()}</svg>')
 print('ok')
