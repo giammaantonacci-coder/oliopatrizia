@@ -45,16 +45,17 @@ h1 span,h2 span{font-weight:300}
 .top nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
 .top nav .btn{padding:13px 22px}
 
-/* hero: foto a tutto schermo, latta a destra, testo a sinistra su velatura verde */
-.hero{position:relative;min-height:calc(100svh - 70px);display:flex;align-items:center;padding:clamp(60px,8vw,120px) var(--pad);color:var(--c);overflow:hidden}
-.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
-.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(47,59,36,.9) 0%,rgba(47,59,36,.72) 30%,rgba(47,59,36,0) 58%)}
-.hero .txt{position:relative;z-index:2;max-width:560px}
+/* hero: sfondo bianco, testo a sinistra, mano con la latta a destra che entra dal bordo */
+.hero{display:grid;grid-template-columns:1fr minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);min-height:calc(100svh - 70px);padding:clamp(40px,6vw,90px) 0 0 var(--pad);background:var(--w);overflow:hidden}
+.hero .txt{padding-bottom:clamp(40px,6vw,90px)}
+.hero .txt{max-width:580px}
 .hero .txt>*+*{margin-top:26px}
 .hero h1{font-size:clamp(40px,5.6vw,84px)}
 .hero .ctas{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .hero .facts{display:flex;gap:10px;flex-wrap:wrap;list-style:none}
-.hero .facts li{border:1.5px solid var(--c);border-radius:40px;padding:7px 14px;font:600 11px/1 Unbounded,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hero .facts li{border:1.5px solid var(--v);border-radius:40px;padding:7px 14px;font:600 11px/1 Unbounded,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hero .pic{justify-self:end;align-self:end;width:calc(100% + 2px);max-width:760px;margin-right:-2px}
+.hero .pic img{width:100%;height:auto}
 .photo{border-radius:var(--r);overflow:hidden;background:var(--c)}
 .photo img{width:100%;height:100%;object-fit:cover}
 
@@ -119,10 +120,9 @@ h1 span,h2 span{font-weight:300}
   .top nav ul{display:none}
   .top nav .btn{padding:11px 16px;font-size:12px}
   .intro,.tin,.split,.steps{grid-template-columns:1fr}
-  .hero{display:block;min-height:0;padding:0;background:var(--v)}
-  .hero .bg{display:block;aspect-ratio:842/887;position:relative}
-  .hero::before{display:none}
-  .hero .txt{padding:36px var(--pad) 56px}
+  .hero{display:flex;flex-direction:column-reverse;min-height:0;padding:28px 0 0;gap:0}
+  .hero .pic{width:88%;align-self:flex-end;margin-right:-2px}
+  .hero .txt{padding:32px var(--pad) 56px;border-top:1px solid rgba(47,59,36,.18)}
   .intro img{width:min(300px,80%)}
   .split .photo{min-height:0;aspect-ratio:1086/1448}
 }
@@ -170,3 +170,12 @@ h1 span,h2 span{font-weight:300}
 .vegan .txt>*+*{margin-top:20px}
 .vegan p{max-width:620px}
 @media (max-width:820px){.vals,.vtab,.vegan{grid-template-columns:1fr}.nutri th,.nutri td{padding:12px 16px}.nutri tr.sub th{padding-left:30px}.vegan .badge{width:140px}}
+
+/* tutto su bianco: fasce, pannelli e card senza fondo colorato, testi verdi, separatori sottili */
+.band.v,.band.c,.band.s,.panel,.foot{background:var(--w);color:var(--v)}
+.hero+.band,.band+.band,.split,.band+.split,.split+.band,.foot{border-top:1px solid rgba(47,59,36,.18)}
+.vals li,.pcard,.steps li{background:var(--w);border:1.5px solid rgba(47,59,36,.22)}
+.nutri tbody{background:transparent}
+.vegan .badge{border-color:var(--v)}
+.pcard li em{background:var(--v);color:var(--w)}
+.photo{background:var(--w)}
