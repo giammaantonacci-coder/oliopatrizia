@@ -75,6 +75,19 @@ def label_a(uid='a', pat_y=725):
     g += ill('patrizia', 262, pat_y, 420, uid=uid + 'p')
     return g
 
+def label_a_full(uid='af', pat_y=725):
+    """A completa: logo verticale, denominazione e origine a destra, rametto, Patrizia allineata alla base del logo.
+    Senza quantità (aggiunta in stampa) e senza annata."""
+    g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
+    g += logo(46, 70, 1060, T, rot=True)
+    for i, l in enumerate(['OLIO', 'EXTRA', 'VERGINE', 'DI OLIVA']):
+        g += txt(l, 330, 120 + i * 56, 46, T, 500, 3)
+    g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{T}" stroke-width="3"/>'
+    g += txt('100% ITALIANO', 330, 410, 36, T, 500, 3)
+    g += ill('rametto', 450, 440, 200, uid=uid + 'r')
+    g += ill('patrizia', 262, pat_y, 420, uid=uid + 'p')
+    return g
+
 def label_b(uid='b'):
     """B · Patrizia: calce, logo orizzontale in alto, Patrizia grande al centro, fascia ocra in basso."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
@@ -198,4 +211,5 @@ open(os.path.join(OUT, 'etichetta-a-retro.svg'), 'w').write(flat(label_back('r')
 fr = head.replace('Etichetta · tre proposte', 'Etichetta A · fronte e retro').replace('repeat(3,1fr)', 'repeat(2,1fr)')
 pair = lambda lab, uid: f'<div class="pair" style="justify-content:center">{flat(lab, 330)}{bottle(lab.replace("filter id=\"", "filter id=\"z"+uid).replace("url(#", "url(#z"+uid), "z"+uid, 270)}</div>'
 open(os.path.join(OUT, 'etichetta-a-fronte-retro.html'), 'w').write(fr + f'<div class="col"><h2>Fronte</h2><p>Logo verticale, denominazione, origine, formato.</p>{pair(label_a("F"), "f")}</div><div class="col"><h2>Retro</h2><p>Racconto, diciture di legge, valori nutrizionali, lotto, scadenza, raccolta differenziata.</p>{pair(label_back("R"), "r")}</div></div></div></body></html>')
+open(os.path.join(OUT, 'etichetta-a-fronte-completa.svg'), 'w').write(flat(label_a_full(), LW).replace('width="700"', 'width="70mm" height="133mm"', 1))
 print('ok')
