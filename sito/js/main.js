@@ -6,6 +6,12 @@
     burger.addEventListener('click', function () {
       var open = body.classList.toggle('menu-open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+      var top = document.querySelector('.top');
+      if (top) document.documentElement.style.setProperty('--hh', top.offsetHeight + 'px');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && body.classList.contains('menu-open')) { body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); }
     });
     document.querySelectorAll('.top nav a').forEach(function (a) {
       a.addEventListener('click', function () { body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); });
