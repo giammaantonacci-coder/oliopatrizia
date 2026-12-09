@@ -67,20 +67,16 @@ E = '℮'
 ARROW = ('<path d="M6 50 C40 10 120 4 150 30 C166 44 150 62 136 52 C124 42 150 22 206 30 M190 18 L208 30 L192 42" '
          'fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
 
-def label_a(uid='a'):
-    """A · Classica: la struttura della tua foto (logo verticale, testi a destra), disegni a pastello."""
+def label_a(uid='a', pat_y=725):
+    """A · Classica: logo verticale, testi a destra, Patrizia con la base allineata al logo.
+    Il fondo resta libero per la quantità (500 ml ℮), che viene aggiunta in stampa."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
     g += logo(46, 70, 1060, T, rot=True)
-    for i, l in enumerate(['OLIO', 'EXTRA', 'VERGINE', 'DI OLIVA']):
-        g += txt(l, 330, 120 + i * 56, 46, T, 500, 3)
-    g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{T}" stroke-width="3"/>'
-    g += txt('100% ITALIANO', 330, 410, 36, T, 500, 3)
-    g += txt('Raccolta 2026', 330, 462, 34, K, 300)
-    g += ill('rametto', 470, 470, 200, uid=uid + 'r')
-    g += ill('patrizia', 262, 760, 420, uid=uid + 'p')
-    g += f'<line x1="150" y1="1270" x2="260" y2="1270" stroke="{T}" stroke-width="3"/>'
-    g += txt(f'500 ml {E}', 350, 1282, 36, T, 500, 1, 'middle')
-    g += f'<line x1="440" y1="1270" x2="550" y2="1270" stroke="{T}" stroke-width="3"/>'
+    g += txt('100% ITALIANO', 330, 122, 36, T, 500, 3)
+    g += f'<line x1="330" y1="152" x2="640" y2="152" stroke="{T}" stroke-width="3"/>'
+    g += txt('Raccolta 2026', 330, 204, 34, K, 300)
+    g += ill('versa-sul-pane', 380, 250, 260, uid=uid + 'v')
+    g += ill('patrizia', 262, pat_y, 420, uid=uid + 'p')
     return g
 
 def label_b(uid='b'):
@@ -128,7 +124,7 @@ def label_back(uid='r'):
     story = [('Raccolta 2026.', 500), ('Olive raccolte a [mese]', 300), ('e spremute a freddo', 300), ('in giornata.', 300), ('Senti l’erba e il carciofo?', 300), ('È l’olio nuovo.', 300)]
     for i, (l, w) in enumerate(story):
         g += txt(l, 60, 200 + i * 35, 30, K, w)
-    g += ill('versa-sul-pane', 480, 140, 170, uid=uid + 'v')
+    g += ill('rametto', 470, 130, 180, uid=uid + 'v')
     g += f'<line x1="60" y1="414" x2="640" y2="414" stroke="{T}" stroke-width="3"/>'
     legal = [('OLIO EXTRA VERGINE DI OLIVA', 500), ('Olio d’oliva di categoria superiore ottenuto', 300),
              ('direttamente dalle olive e unicamente', 300), ('mediante procedimenti meccanici.', 300),
