@@ -204,3 +204,7 @@ h1 span,h2 span{font-weight:300}
 .vegan .badge{justify-items:center;align-content:center;padding:28px}
 .vegan .badge span{font-size:clamp(12px,1.05vw,15px);line-height:1.2;letter-spacing:.04em;max-width:9em}
 .vegan .badge .leaf{width:38%}
+.steps .sh{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.steps .sh h3{margin:0}
+.steps .sh .k{font-weight:300}
+.steps .ico{width:56px;height:56px;flex:none;color:var(--v)}
