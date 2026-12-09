@@ -201,3 +201,6 @@ h1 span,h2 span{font-weight:300}
 }
 .foot .credit{margin-top:40px;padding-top:20px;border-top:1px solid rgba(47,59,36,.18);font-size:13px;opacity:.65}
 .foot .credit a{text-decoration:underline;text-underline-offset:3px}.foot .credit a:hover{opacity:1;text-decoration-thickness:2px}
+.vegan .badge{justify-items:center;align-content:center;padding:28px}
+.vegan .badge span{font-size:clamp(12px,1.05vw,15px);line-height:1.2;letter-spacing:.04em;max-width:9em}
+.vegan .badge .leaf{width:38%}
