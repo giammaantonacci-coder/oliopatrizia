@@ -41,7 +41,7 @@ from fontTools.pens.transformPen import TransformPen
 FONTDIR = os.path.join(BR, '..', 'sito', 'assets', 'fonts')
 _F = {}
 def _font(w):
-    path = {300: 'sg300.woff2', 400: 'sg400.woff2', 500: 'sg500.woff2', 'E': '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'}[w]
+    path = {300: 'sg300.woff2', 400: 'sg400.woff2', 500: 'sg500.woff2', 'U300': 'unb300.woff2', 'U400': 'unb400.woff2', 'E': '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'}[w]
     if w not in _F:
         f = TTFont(path if path.startswith('/') else os.path.join(FONTDIR, path))
         _F[w] = (f, f.getGlyphSet(), f.getBestCmap(), f['head'].unitsPerEm, f['hmtx'])
@@ -102,10 +102,11 @@ def label_a_full(uid='af', base=1125.7):
     base allineata al logo. Quantità nominale da aggiungere in stampa nello stesso campo visivo della denominazione."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
     g += logo(64, 70, 1060, V, rot=True, evo_gap=90)
-    for i, l in enumerate(['OLIO', 'EXTRA', 'VERGINE', 'DI OLIVA']):
-        g += txt(l, 330, 120 + i * 56, 46, V, 500, 3)
-    g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{V}" stroke-width="3"/>'
-    g += txt('100% ITALIANO', 330, 410, 36, V, 500, 3)
+    # testi nello stesso font del logo (Unbounded) ma più leggero; "olio" è già nel logo
+    for i, l in enumerate(['EXTRA', 'VERGINE', 'DI OLIVA']):
+        g += txt(l, 330, 122 + i * 58, 42, V, 'U300', 1)
+    g += f'<line x1="330" y1="300" x2="640" y2="300" stroke="{V}" stroke-width="3"/>'
+    g += txt('100% ITALIANO', 330, 352, 30, V, 'U300', 1)
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(os.path.join(ILL, 'patrizia-mani.svg')).read()).group(1).split()]
     w = 356; k = w / vb[2]
     g += ill('patrizia-mani', 310, base - (vb[3] - 4) * k, w, uid=uid + 'p', col=V)   # base del disegno = base del logo
