@@ -97,7 +97,13 @@ for k, t in T.items():
     s = sub1(s, r'<footer class="foot">.*?</footer>', foot)
 
     # 7. Latta "169 Fl Oz" e logo con le "a" a goccia
-    s = s.replace('latta-mano-disegno.webp?v=6', 'latta-mano-disegno-169.webp').replace('latta-mano-disegno.png?v=6', 'latta-mano-disegno-169.png')
+    # 8. Nuove immagini fornite (latta in mano, latta in studio, latta tra le olive)
+    s = s.replace('latta-mano-disegno.webp?v=6', 'latta-mano-disegno-v2.webp').replace('latta-mano-disegno.png?v=6', 'latta-mano-disegno-v2.png')
+    s = s.replace('width="900" height="1159"', 'width="1015" height="1309"')
+    for nome in ('latta-studio', 'latta-olive'):
+        s = sub1(s, r'<img src="assets/img/' + nome + r'\.jpg"([^>]*)>',
+                 lambda m, n=nome: f'<picture><source srcset="assets/img/{n}-v2.webp" type="image/webp"><img src="assets/img/{n}-v2.jpg"{m.group(1)}></picture>')
+    s = s.replace('content="assets/img/latta-mano.jpg"', 'content="assets/img/latta-studio-v2.jpg"')
     s = s.replace('logo-patrizia-latta-crema.svg', 'logo-patrizia-goccia-crema.svg').replace('logo-patrizia-latta.svg', 'logo-patrizia-goccia.svg')
 
     # FAB lingua tra le pagine di prova; script del selettore
