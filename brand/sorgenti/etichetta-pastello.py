@@ -111,6 +111,54 @@ def label_c(uid='c'):
     g += txt(f'500 ml {E}', 640, 1262, 30, K, 500, 1, 'end')
     return g
 
+
+def barcode(x, y, w, h, fg):
+    import random
+    rnd = random.Random(7); bars = ''; cx = x
+    while cx < x + w - 4:
+        bw = rnd.choice([3, 3, 5, 7]); 
+        bars += f'<rect x="{cx}" y="{y}" width="{bw}" height="{h}" fill="{fg}"/>'
+        cx += bw + rnd.choice([3, 4, 6])
+    return f'<rect x="{x-14}" y="{y-12}" width="{w+28}" height="{h+60}" fill="#fff"/>' + bars + txt('8 000000 000000', x + w/2, y + h + 34, 21, fg, 400, 0, 'middle')
+
+def label_back(uid='r'):
+    """Retro dell'etichetta A. Testi a 25 unità (2,5 mm): x-height oltre 1,2 mm come chiede il Reg. UE 1169/2011."""
+    g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
+    g += logo(60, 64, 330, T)
+    story = [('Raccolta 2026.', 500), ('Olive raccolte a [mese]', 300), ('e spremute a freddo', 300), ('in giornata.', 300), ('Senti l’erba e il carciofo?', 300), ('È l’olio nuovo.', 300)]
+    for i, (l, w) in enumerate(story):
+        g += txt(l, 60, 200 + i * 35, 30, K, w)
+    g += ill('versa-sul-pane', 480, 140, 170, uid=uid + 'v')
+    g += f'<line x1="60" y1="414" x2="640" y2="414" stroke="{T}" stroke-width="3"/>'
+    legal = [('OLIO EXTRA VERGINE DI OLIVA', 500), ('Olio d’oliva di categoria superiore ottenuto', 300),
+             ('direttamente dalle olive e unicamente', 300), ('mediante procedimenti meccanici.', 300),
+             ('100% italiano. Campagna di raccolta 2026/2027.', 300), ('Conservare in luogo fresco, al riparo', 300),
+             ('dalla luce e da fonti di calore.', 300)]
+    for i, (l, w) in enumerate(legal):
+        g += txt(l, 60, 456 + i * 32, 25, K, w)
+    # nutrition table
+    y0 = 690
+    rows = [('Valori nutrizionali medi', 'per 100 ml', 500), ('Energia', '3378 kJ / 822 kcal', 300), ('Grassi', '91 g', 300),
+            ('di cui acidi grassi saturi', '13 g', 300), ('Carboidrati', '0 g', 300), ('di cui zuccheri', '0 g', 300),
+            ('Proteine', '0 g', 300), ('Sale', '0 g', 300)]
+    g += f'<rect x="60" y="{y0}" width="580" height="{len(rows)*32+14}" fill="none" stroke="{K}" stroke-width="2"/>'
+    for i, (a, b, w) in enumerate(rows):
+        yy = y0 + 32 + i * 32
+        ind = 24 if a.startswith('di cui') else 0
+        g += txt(a, 76 + ind, yy, 25, K, w) + txt(b, 624, yy, 25, K, w, 0, 'end')
+        if i in (0,):
+            g += f'<line x1="60" y1="{yy+10}" x2="640" y2="{yy+10}" stroke="{K}" stroke-width="2"/>'
+    y1 = y0 + len(rows) * 32 + 50
+    for i, l in enumerate(['Prodotto e imbottigliato da [ragione sociale],', '[indirizzo], [CAP] [comune] ([prov.])',
+                           'Da consumarsi preferibilmente entro:', '[gg/mm/aaaa] · Lotto [L26-001]']):
+        g += txt(l, 60, y1 + i * 32, 25, K, 300)
+    # bottom: barcode + recycling
+    g += barcode(74, 1170, 180, 78, K)
+    for i, l in enumerate(['Bottiglia GL 70 · Raccolta vetro', 'Tappo [materiale] · Raccolta [—]', 'Etichetta PAP 22 · Raccolta carta', 'Verifica le disposizioni del tuo Comune.']):
+        g += txt(l, 640, 1180 + i * 26, 19, K, 300, 0, 'end')
+    g += txt('oliopatrizia.it', 640, 1300, 28, T, 500, 1, 'end')
+    return g
+
 LABELS = [('a-classica', 'A · Classica', label_a), ('b-patrizia', 'B · Patrizia', label_b), ('c-ocra', 'C · Ocra', label_c)]
 
 BOT = 'M112 92 L168 92 L168 150 Q168 168 186 182 Q222 208 222 262 L222 612 Q222 630 204 630 L76 630 Q58 630 58 612 L58 262 Q58 208 94 182 Q112 168 112 150 Z'
@@ -153,4 +201,9 @@ for key, name, fn in LABELS:
     open(os.path.join(OUT, f'etichetta-{key}.svg'), 'w').write(flat(lab, LW))
     cols += f'<div class="col"><h2>{name}</h2><p>{DESC[key]}</p><div class="pair">{flat(fn(key[0] + "f"), 230)}{bottle(fn(key[0] + "b"), key[0], 190)}</div></div>'
 open(os.path.join(OUT, 'etichette.html'), 'w').write(head + cols + '</div></div></body></html>')
+# fronte e retro della proposta scelta (A)
+open(os.path.join(OUT, 'etichetta-a-retro.svg'), 'w').write(flat(label_back('r'), LW))
+fr = head.replace('Etichetta · tre proposte', 'Etichetta A · fronte e retro').replace('repeat(3,1fr)', 'repeat(2,1fr)')
+pair = lambda lab, uid: f'<div class="pair" style="justify-content:center">{flat(lab, 330)}{bottle(lab.replace("filter id=\"", "filter id=\"z"+uid).replace("url(#", "url(#z"+uid), "z"+uid, 270)}</div>'
+open(os.path.join(OUT, 'etichetta-a-fronte-retro.html'), 'w').write(fr + f'<div class="col"><h2>Fronte</h2><p>Logo verticale, denominazione, origine, formato.</p>{pair(label_a("F"), "f")}</div><div class="col"><h2>Retro</h2><p>Racconto, diciture di legge, valori nutrizionali, lotto, scadenza, raccolta differenziata.</p>{pair(label_back("R"), "r")}</div></div></div></body></html>')
 print('ok')
