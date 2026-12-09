@@ -119,12 +119,12 @@ def label_h(uid='h', base=620):
     Patrizia a destra. Le basi di testo e illustrazione stanno sulla stessa linea."""
     g = f'<rect width="{HW}" height="{HH}" fill="{C}"/>'
     g += logo(70, 74, 720, V, evo_gap=90)
-    g += f'<line x1="70" y1="452" x2="790" y2="452" stroke="{V}" stroke-width="3"/>'
     g += txt('EXTRA VERGINE DI OLIVA', 70, 538, 40, V, 'U600', 1)
     g += txt('100% ITALIANO', 70, base, 30, V, 'U600', 1)
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(os.path.join(ILL, 'patrizia-mani.svg')).read()).group(1).split()]
-    w = 440; k = w / vb[2]
-    g += ill('patrizia-mani', 840, base - (vb[3] - 4) * k, w, uid=uid + 'p', col=V)
+    top = 92.3                                     # cima della P di Patrizia: la testa parte da qui
+    k = (base - top) / (vb[3] - 8); w = vb[2] * k
+    g += ill('patrizia-mani', HW - 50 - w, top - 4 * k, w, uid=uid + 'p', col=V)
     return g
 
 def label_b(uid='b'):
