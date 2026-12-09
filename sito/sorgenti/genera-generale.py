@@ -1,4 +1,5 @@
 # Prova generale: parte dal sito attuale (landing.html / en.html) e applica solo le modifiche richieste.
+# NOTA: --live va eseguito una sola volta (landing.html/en.html diventano il risultato).
 # Uso:  python3 genera-generale.py          -> scrive prova-generale.html / prova-generale-en.html
 #       python3 genera-generale.py --live   -> sovrascrive landing.html / en.html (dopo conferma)
 import html, re, sys, urllib.parse
@@ -104,7 +105,7 @@ for k, t in T.items():
         s = sub1(s, r'<img src="assets/img/' + nome + r'\.jpg"([^>]*)>',
                  lambda m, n=nome: f'<picture><source srcset="assets/img/{n}-v2.webp" type="image/webp"><img src="assets/img/{n}-v2.jpg"{m.group(1)}></picture>')
     s = s.replace('content="assets/img/latta-mano.jpg"', 'content="assets/img/latta-studio-v2.jpg"')
-    s = s.replace('logo-patrizia-latta-crema.svg', 'logo-patrizia-goccia-crema.svg').replace('logo-patrizia-latta.svg', 'logo-patrizia-goccia.svg')
+    # logo: lo stesso della latta (logo-patrizia-latta*.svg), in alto e nel footer
 
     # FAB lingua tra le pagine di prova; script del selettore
     if not LIVE:
