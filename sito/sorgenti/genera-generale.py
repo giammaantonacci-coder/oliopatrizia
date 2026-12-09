@@ -65,7 +65,8 @@ for k, t in T.items():
     s = sub1(s, r'(<section class="band v" id="patrizia">.*?<div class="txt rv">).*?(\n    </div>\n  </div>\n</section>)',
              lambda m: m.group(1) + f'\n      <p class="lab">{t["st_lab"]}</p>\n      <h2>{t["st_h"]}</h2>{st}' + m.group(2))
 
-    # 4. Prezzi: selettore Italia/Europa, card invariate
+    # 4. Prezzi: sezione verde, selettore Italia/Europa, card invariate
+    s = sub1(s, r'<section class="band" id="prezzi">', '<section class="band pz" id="prezzi">')
     seg = (f'<div class="seg" role="tablist" aria-label="{t["seglab"]}">'
            f'<button type="button" role="tab" id="tab-it" aria-controls="pc-it" aria-selected="true">{t["seg"][0]}</button>'
            f'<button type="button" role="tab" id="tab-eu" aria-controls="pc-eu" aria-selected="false" tabindex="-1">{t["seg"][1]}</button>'

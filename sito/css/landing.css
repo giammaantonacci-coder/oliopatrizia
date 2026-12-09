@@ -273,3 +273,18 @@ h1 span,h2 span{font-weight:300}
 .acc summary i::after{transform:rotate(90deg)}
 .acc details[open] summary i::after{transform:rotate(0)}
 .acc .ans{padding:0 0 24px;max-width:680px}
+
+/* Prezzi su fondo verde oliva */
+.band.pz{background:var(--v);color:var(--c);border-top:0}
+.band.pz+.band{border-top:0}
+.pz .seg{background:transparent;border-color:var(--c)}
+.pz .seg button{color:var(--c)}
+.pz .seg button[aria-selected="true"]{color:var(--v)}
+.pz .seg button:focus-visible{outline-color:var(--c)}
+.pz .seg .knob{background:var(--c)}
+.pz .pcard{background:transparent;border:1.5px solid rgba(243,238,227,.35);color:var(--c)}
+.pz .pcard ul{border-top-color:var(--c)}
+.pz .pcard li{border-bottom-color:rgba(243,238,227,.25)}
+.pz .pcard li em{background:var(--c);color:var(--v)}
+.pz .lnk{color:var(--c)}
+.pz .btn:focus-visible,.pz .lnk:focus-visible{outline:2px solid var(--c);outline-offset:3px}
