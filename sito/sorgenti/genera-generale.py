@@ -96,6 +96,10 @@ for k, t in T.items():
             f'  <p class="credit">Designed by <a href="https://gianmarcoantonaccidesigner.it" target="_blank" rel="noopener">Gianmarco Antonacci</a></p>\n</footer>')
     s = sub1(s, r'<footer class="foot">.*?</footer>', foot)
 
+    # 7. Latta "169 Fl Oz" e logo con le "a" a goccia
+    s = s.replace('latta-mano-disegno.webp?v=6', 'latta-mano-disegno-169.webp').replace('latta-mano-disegno.png?v=6', 'latta-mano-disegno-169.png')
+    s = s.replace('logo-patrizia-latta-crema.svg', 'logo-patrizia-goccia-crema.svg').replace('logo-patrizia-latta.svg', 'logo-patrizia-goccia.svg')
+
     # FAB lingua tra le pagine di prova; script del selettore
     if not LIVE:
         s = s.replace('href="landing.html" lang="it"', f'href="{"prova-generale.html"}" lang="it"')
