@@ -1,0 +1,17 @@
+/* Olio Patrizia · colori e caratteri */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Jost:wght@400;500&display=swap");
+:root{
+  --terracotta:#9C4A2C; /* primario */
+  --verde:#2F3B24;      /* secondario */
+  --olio:#B08A2E;       /* accento: solo superfici e forme grandi */
+  --calce:#F3EEE3;      /* fondo principale */
+  --pietra:#D9CFBD;     /* fondo alternativo */
+  --inchiostro:#1C1C17; /* testi */
+  --font-titoli:"Unbounded",sans-serif; /* 500 e 600 */
+  --font-testi:"Jost",sans-serif;       /* 400 e 500 */
+}
+h1{font:600 56px/60px var(--font-titoli);letter-spacing:-.02em;color:var(--terracotta)}
+h2{font:600 40px/46px var(--font-titoli);letter-spacing:-.01em;color:var(--terracotta)}
+h3{font:500 24px/32px var(--font-titoli)}
+body{font:400 17px/28px var(--font-testi);color:var(--inchiostro);background:var(--calce)}
+.etichetta{font:500 13px/1.4 var(--font-testi);letter-spacing:.22em;text-transform:uppercase}
