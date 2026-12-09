@@ -30,8 +30,9 @@ def ill(name, x, y, w, calce=False, uid='', col=None):
     vb = re.search(r'viewBox="([^"]+)"', src).group(1)
     vw, vh = [float(v) for v in vb.split()[2:]]
     inner = re.search(r'<svg[^>]*>(.*)</svg>', src, re.S).group(1)
-    fid = re.search(r'filter id="([^"]+)"', inner).group(1)
-    inner = inner.replace(fid, fid + uid)
+    m = re.search(r'filter id="([^"]+)"', inner)
+    if m:
+        inner = inner.replace(m.group(1), m.group(1) + uid)
     return f'<svg x="{x}" y="{y}" width="{w}" height="{w*vh/vw:.1f}" viewBox="{vb}" overflow="visible">{inner}</svg>'
 
 from fontTools.ttLib import TTFont
@@ -95,7 +96,7 @@ def olive_lines(cx, cy, rx, ry, deg, col, n=7, sw=7):
         out += '<path d="M' + ' L'.join(f'{px:.1f} {py:.1f}' for px, py in pts) + f'" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round"/>'
     return out
 
-def label_a_full(uid='af', pat_y=748):
+def label_a_full(uid='af', base=1125.7):
     """A completa: logo verticale verde oliva, denominazione di vendita e origine a destra (Reg. UE 2022/2104,
     L. 9/2013: origine nel campo visivo principale, x-height >= 1,2 mm), in basso Patrizia con le olive nelle mani unite,
     base allineata al logo. Quantità nominale da aggiungere in stampa nello stesso campo visivo della denominazione."""
@@ -105,7 +106,9 @@ def label_a_full(uid='af', pat_y=748):
         g += txt(l, 330, 120 + i * 56, 46, V, 500, 3)
     g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{V}" stroke-width="3"/>'
     g += txt('100% ITALIANO', 330, 410, 36, V, 500, 3)
-    g += ill('patrizia-olive', 296, pat_y, 396, uid=uid + 'p', col=V)
+    vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(os.path.join(ILL, 'patrizia-olive.svg')).read()).group(1).split()]
+    w = 350; k = w / vb[2]
+    g += ill('patrizia-olive', 318, base - (vb[3] - 4) * k, w, uid=uid + 'p', col=V)   # base del disegno = base del logo
     return g
 
 def label_b(uid='b'):

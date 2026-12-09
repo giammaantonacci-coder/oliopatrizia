@@ -191,76 +191,13 @@ def _versa_logo():
         open(os.path.join(OUT, nm + '.svg'), 'w').write(svgs)
 _versa_logo()
 
-# 9. Patrizia con le mani unite a coppa piene di olive piccole -------------------------------
-# Mano alzata e bruschetta vengono cancellate con una maschera; dal polsino partono due mani unite
-# a coppa davanti al petto, con un mucchietto di olive. La bocca viene ridisegnata chiusa.
-OLV_ERASE = ('M110 250 L600 250 L616 380 L734 384 L734 494 L676 494 L640 494 L630 560 L626 655 '
-             'L560 660 L480 686 L330 774 L110 774 Z')
-# Mani unite, palmi in su verso chi guarda (come un'offerta): dita in alto, pollici in fuori,
-# le olive raccolte davanti ai palmi. Coordinate locali: 0,0 = centro in basso tra i polsi.
-def _hand():
-    """Mano sinistra a coppa, vista di fronte (0,0 = centro del polso). Il mignolo è a destra:
-    è il lato che tocca l'altra mano. Restituisce i tracciati e il contorno (per le maschere)."""
-    fingers = [(38, -118), (11, -138), (-16, -142), (-43, -128)]      # dal mignolo all'indice
-    valleys = [-96, -102, -100, -94]
-    hw, lean = 13, 6
-    d = 'M51 40 L51 0 C 53 -40, 55 -70, 53 -94'
-    outline = [(51, 40), (53, -94)]
-    for k, (cx, ty) in enumerate(fingers):
-        xr, xl = cx + hw, cx - hw
-        d += f' L {xr + lean} {ty + 14} C {xr + lean} {ty - 9}, {xl + lean} {ty - 9}, {xl + lean} {ty + 14} L {xl} {valleys[k]}'
-        outline += [(xr + lean, ty - 4), (xl + lean, ty - 4)]
-    d += ' C -66 -60, -60 -20, -46 0 L -46 40'                                       # lato esterno e polso
-    thumb = 'M-58 -62 C -80 -74, -92 -102, -88 -124 C -84 -142, -66 -142, -64 -124 C -64 -108, -62 -98, -59 -90'
-    cuff = 'M-58 42 C -28 54, 30 54, 62 42'
-    outline += [(-90, -130), (-70, -40), (-46, 40)]
-    return [d, thumb, cuff], outline
-_hp, _ho = _hand()
-HS, HTILT = 1.4, -14
-HL = f'translate(242 730) scale({HS}) rotate({HTILT})'                  # mano sinistra, sul polsino della manica
-HR = f'translate({242 + 112 * HS:.0f} 730) scale({-HS} {HS}) rotate({HTILT})'   # mano destra, specchiata
-SLEEVE_R = ['M-60 44 C -64 80, -68 120, -70 170', 'M62 44 C 66 80, 70 120, 74 170']   # avambraccio destro
-_poly = 'M' + ' L'.join(f'{x} {y}' for x, y in _ho) + ' Z'
-HANDS_SVG = (f'<g transform="{HL}" stroke-width="{30/HS:.1f}">' + ''.join(f'<path d="{x}"/>' for x in _hp) + '</g>'
-             f'<g transform="{HR}" stroke-width="{30/HS:.1f}">' + ''.join(f'<path d="{x}"/>' for x in _hp + SLEEVE_R) + '</g>')
-_sil_r = 'M-74 180 L-74 40 L74 40 L78 180 Z'
-ERASE_SVG = (f'<path d="{_poly}" transform="{HL}" fill="#000"/><path d="{_poly}" transform="{HR}" fill="#000"/>'
-             f'<path d="{_sil_r}" transform="{HR}" fill="#000"/>'
-             '<path d="M150 560 L520 560 L520 470 L150 470 Z" fill="#000"/>')
-FRONT_SVG = f'<path d="{_poly}" transform="{HL}" fill="#000"/><path d="{_poly}" transform="{HR}" fill="#000"/>'
-OLV_FIX = [
-    'M658 378 C 664 390, 664 402, 658 412 C 654 418, 654 424, 658 430 C 663 438, 662 450, 656 458 C 648 468, 650 490, 662 512',  # labbra chiuse
-]
-def _olives():
-    import random
-    rnd = random.Random(11)
-    spots = []
-    cx0 = 242 + 56 * HS
-    rows = [(560, [-60, -18, 24, 66]), (526, [-110, -66, -22, 22, 66, 110]), (488, [-88, -44, 0, 44, 88]), (452, [-62, -20, 22, 64]), (420, [-34, 8, 50])]
-    for cy, xs in rows:
-        for dx in xs:
-            spots.append((cx0 + dx + rnd.uniform(-3, 3), cy + rnd.uniform(-3, 3), rnd.choice([-40, -25, 25, 40])))
-    out_line, out_fill = '', ''
-    for i, (cx, cy, r) in enumerate(spots):
-        rx, ry = 19 + rnd.uniform(-1, 1), 27 + rnd.uniform(-1, 2)
-        e = f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="{rx:.1f}" ry="{ry:.1f}" transform="rotate({r} {cx:.0f} {cy:.0f})"/>'
-        if i % 3 == 1:
-            out_fill += e
-        else:
-            out_line += e + f'<path d="M{cx-6:.0f} {cy-12:.0f} q 5 -6 10 -4" transform="rotate({r} {cx:.0f} {cy:.0f})"/>'
-    return out_line, out_fill
+# 9. Patrizia con le olive tra le mani: illustrazione fornita, vettorializzata da trace-patrizia-olive.py.
+# Linea pulita, senza effetto pastello, come il disegno originale.
+_bb, _d = open(os.path.join(os.path.dirname(__file__), 'patrizia-olive.path')).read().split('\n', 1)
+_x0, _y0, _x1, _y1 = [float(v) for v in _bb.split()]
+_pad = 4
+_vb = f'{_x0 - _pad:.1f} {_y0 - _pad:.1f} {_x1 - _x0 + 2 * _pad:.1f} {_y1 - _y0 + 2 * _pad:.1f}'
 for nm, col in (('patrizia-olive', '#1C1C17'), ('patrizia-olive-calce', '#F3EEE3')):
-    body = ''.join(f'<path d="{x}"/>' for x in ds)
-    add = ''.join(f'<path d="{x}"/>' for x in PAT_ADD + OLV_FIX)
-    ol, of = _olives()
     open(os.path.join(OUT, nm + '.svg'), 'w').write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 40 1560 1500" width="560" height="538"><defs>{filt("cpo", seed=5, wob=9)}'
-        f'<clipPath id="pco"><rect x="190" y="0" width="1100" height="1600"/></clipPath>'
-        f'<mask id="pmo" maskUnits="userSpaceOnUse" x="-100" y="0" width="1700" height="1600">'
-        f'<rect x="-100" y="0" width="1700" height="1600" fill="#fff"/><path d="{OLV_ERASE}" fill="#000"/>{ERASE_SVG}</mask>'
-        f'<mask id="hmo" maskUnits="userSpaceOnUse" x="-100" y="0" width="1700" height="1600">'
-        f'<rect x="-100" y="0" width="1700" height="1600" fill="#fff"/>{FRONT_SVG}</mask></defs>'
-        f'<g filter="url(#cpo)"><g mask="url(#pmo)"><g fill="{col}" clip-path="url(#pco)">{body}</g></g>'
-        f'<g mask="url(#hmo)"><g fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round">{ol}</g><g fill="{col}">{of}</g></g>'
-        f'<g fill="none" stroke="{col}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">{add}{HANDS_SVG}</g>'
-        f'</g></svg>')
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{_vb}" width="560" height="{560 * (_y1 - _y0 + 2 * _pad) / (_x1 - _x0 + 2 * _pad):.0f}">'
+        f'<path d="{_d}" fill="{col}" fill-rule="evenodd"/></svg>')
