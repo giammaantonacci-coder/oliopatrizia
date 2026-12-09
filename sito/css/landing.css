@@ -177,6 +177,7 @@ h1 span,h2 span{font-weight:300}
 .hero+.band,.band+.band,.split,.band+.split,.split+.band,.foot{border-top:1px solid rgba(47,59,36,.18)}
 .vals li,.pcard,.steps li{background:var(--w);border:1.5px solid rgba(47,59,36,.22)}
 .nutri tbody{background:transparent}
-.vegan .badge{border-color:var(--v)}
+.vegan .badge{background:var(--v);color:var(--w);border-color:var(--v);align-content:center;gap:10px}
+.vegan .badge .leaf{width:42%;height:auto;margin:0 auto;display:block}
 .pcard li em{background:var(--v);color:var(--w)}
 .photo{background:var(--w)}
