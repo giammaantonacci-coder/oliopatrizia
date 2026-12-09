@@ -2,7 +2,7 @@ import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').pat
 from brand import *
 from board1 import lab, panel, seal
 from board2 import oliva, bottle_g, p1, p2, p3, divider
-from board3 import patrizia, spot, ramo, brus
+from board3 import patrizia, spot, ramo, brus, SW
 GLASS='#1E2419'
 def jost(t,x,y,s,fill,w=400,ls=0,anchor='middle',extra=''):
     return f'<text x="{x}" y="{y}" font-family="Jost" font-weight="{w}" font-size="{s}" letter-spacing="{ls}" fill="{fill}" text-anchor="{anchor}" {extra}>{t}</text>'
@@ -17,26 +17,44 @@ def logo_g(x,y,h,fg,evo=True,olio=True):
         elif k=='b': g+=f'<path d="{a}" fill-rule="evenodd"/>'
         elif a: g+=f'<path d="{a}"/>'
     return f'<g fill="{fg}" transform="translate({x-W*s/2:.1f} {y-top*s:.1f}) scale({s:.4f})">{g}</g>', W*s
-# ---------- bottle front & back (generic dorica-ish dark glass)
-BOT='M120 30 L160 30 L160 118 L206 168 Q212 174 212 184 L212 552 Q212 566 198 566 L82 566 Q68 566 68 552 L68 184 Q68 174 74 168 L120 118 Z'
+# ---------- bottle front & back: clear glass, wooden cap, cream label (as in the reference)
+def logo_vert(X0,Y0,L,fg):
+    parts,W=logo_parts(True,True); top=-880; bottom=40+570*.37+10; s=L/W
+    g=''
+    for k,a,b in parts:
+        if k=='olio': g+=f'<path d="{a}" transform="translate({b},0)"/>'
+        elif k=='evo': g+=f'<path d="{b}" transform="translate({a[0]:.1f},{a[1]:.1f})"/>'
+        elif k=='b': g+=f'<path d="{a}" fill-rule="evenodd"/>'
+        elif a: g+=f'<path d="{a}"/>'
+    return f'<g fill="{fg}" transform="translate({X0+bottom*s:.1f} {Y0}) rotate(90) scale({s:.4f})">{g}</g>', (bottom-top)*s
+BOT='M112 92 L168 92 L168 150 Q168 168 186 182 Q222 208 222 262 L222 612 Q222 630 204 630 L76 630 Q58 630 58 612 L58 262 Q58 208 94 182 Q112 168 112 150 Z'
+OIL='M58 300 L222 300 L222 612 Q222 630 204 630 L76 630 Q58 630 58 612 Z'
+def glass_bottle(label):
+    return f"""<svg viewBox="0 0 280 650" width="250"><defs><linearGradient id="oil" x1="0" x2="1"><stop offset="0" stop-color="#8E7413"/><stop offset=".45" stop-color="#C9A21E"/><stop offset="1" stop-color="#806810"/></linearGradient>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".22"/></linearGradient>
+<clipPath id="bc"><path d="{BOT}"/></clipPath></defs>
+<path d="{BOT}" fill="#EEEAE0"/><g clip-path="url(#bc)"><path d="M40 176 Q140 170 240 176 L240 650 L40 650 Z" fill="url(#oil)"/></g>
+<path d="{BOT}" fill="url(#gl)" stroke="#BDB49E" stroke-width="1.5"/><rect x="74" y="250" width="8" height="340" rx="4" fill="#fff" opacity=".35"/>
+<rect x="116" y="92" width="48" height="24" fill="#D9C29A"/><path d="M104 40 Q104 22 122 22 L158 22 Q176 22 176 40 L176 96 L104 96 Z" fill="#C79E6C"/><path d="M104 84 L176 84" stroke="#B48A5A" stroke-width="2"/>
+{label}</svg>"""
 def bottle_front():
-    lg,_=logo_g(140,330,22,T)
-    return f'''<svg viewBox="0 0 280 600" width="230"><path d="{BOT}" fill="{GLASS}"/><rect x="114" y="14" width="52" height="34" rx="5" fill="{T}"/>
-<rect x="74" y="250" width="132" height="250" rx="4" fill="{C}"/>
-{jost('EXTRAVERGINE',140,280,9.5,V,500,2.4)}{jost('DI OLIVA',140,293,9.5,V,500,2.4)}
-{lg}
-<path d="{oliva(140,420,.36,10)}" fill="{T}"/>
-{jost('RACCOLTA 2026',140,474,8.5,K,500,1.8)}{jost('500 ml',140,488,8.5,'#6B655B')}
-{jost('L’OLIO CHE HA UN NOME',140,218,7,O,500,1.6)}</svg>'''
+    lg,th=logo_vert(72,318,250,T)
+    pd=open(D+'patrizia.path').read().split(chr(10),1)[1]
+    txt=''.join(jost(l,150,330+i*13,10.5,T,500,0.6,'start') for i,l in enumerate(['OLIO','EXTRA','VERGINE','DI OLIVA']))
+    return glass_bottle(f"""<rect x="62" y="300" width="156" height="296" fill="#F1E6CF"/>
+{lg}{txt}<line x1="150" y1="392" x2="206" y2="392" stroke="{T}" stroke-width="1"/>
+{jost('100%',150,410,8.5,T,500,.6,'start')}{jost('ITALIANO',150,421,8.5,T,500,.6,'start')}
+<g transform="translate(146 426) scale(.17)" fill="none" stroke="{T}" stroke-width="{SW}" stroke-linecap="round" stroke-linejoin="round">{ramo}</g>
+<g transform="translate(138 478) scale(.052)"><path d="{pd}" fill="{T}" fill-rule="evenodd"/></g>
+<line x1="88" y1="584" x2="114" y2="584" stroke="{T}" stroke-width="1"/><text x="140" y="587" font-family="Jost" font-weight="500" font-size="9" fill="{T}" text-anchor="middle">500 ml <tspan font-family="DejaVu Sans">℮</tspan></text><line x1="166" y1="584" x2="192" y2="584" stroke="{T}" stroke-width="1"/>""")
 def bottle_back():
     lines=['Ciao, sono Patrizia.','Queste olive le abbiamo','raccolte a [mese 2026]','in Puglia, a [paese].','Senti l’erba e il carciofo?','È l’olio nuovo.']
-    t=''.join(jost(l,140,286+i*13,8.6,K,400,0) for i,l in enumerate(lines))
-    legal=['Olio extravergine di oliva','categoria superiore ottenuto direttamente','dalle olive e unicamente mediante','procedimenti meccanici.','Origine: [da definire]','Lotto n. 001 · da consumarsi entro [data]','Conservare al riparo da luce e calore.']
-    lg=''.join(jost(l,140,388+i*10,6.4,'#4A463F',400,0) for i,l in enumerate(legal))
-    return f'''<svg viewBox="0 0 280 600" width="230"><path d="{BOT}" fill="{GLASS}"/><rect x="114" y="14" width="52" height="34" rx="5" fill="{T}"/>
-<rect x="74" y="250" width="132" height="250" rx="4" fill="{C}"/>
-<g transform="translate(0 0)">{t}</g><line x1="92" y1="370" x2="188" y2="370" stroke="{P}" stroke-width="1.2"/>{lg}
-<rect x="96" y="466" width="88" height="22" fill="{K}"/>{''.join(f'<rect x="{98+i*3.4:.1f}" y="468" width="{1.2 if i%3 else 2.2}" height="18" fill="{C}"/>' for i in range(25))}</svg>'''
+    t=''.join(jost(l,140,332+i*13,8.8,T,500 if i==0 else 400,0) for i,l in enumerate(lines))
+    legal=['Olio extravergine di oliva','Olio d’oliva di categoria superiore','ottenuto direttamente dalle olive e','unicamente mediante procedimenti meccanici.','100% italiano','Lotto n. 001 · da consumarsi entro [data]','Conservare al riparo da luce e calore.']
+    lg=''.join(jost(l,140,436+i*10.5,6.5,'#4A463F',400,0) for i,l in enumerate(legal))
+    return glass_bottle(f"""<rect x="62" y="300" width="156" height="296" fill="#F1E6CF"/>{t}<line x1="96" y1="418" x2="184" y2="418" stroke="{T}" stroke-width="1"/>{lg}
+<rect x="100" y="526" width="80" height="24" fill="#F1E6CF"/>{''.join(f'<rect x="{102+i*3.1:.1f}" y="528" width="{1.1 if i%3 else 2}" height="20" fill="{K}"/>' for i in range(25))}
+{jost('oliopatrizia.it',140,572,8,T,500)}""")
 # ---------- tin (latta)
 def tin():
     lg,_=logo_g(130,150,40,C)
@@ -90,7 +108,7 @@ body{{margin:0;background:{P};font-family:Jost;color:{K};width:1600px;padding:56
 <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:36px"><div><div style="font-family:Unbounded;font-weight:600;font-size:44px;color:{T}">Applicazioni</div><div style="font-size:18px;margin-top:8px">Passo 6 · il sistema messo al lavoro, dalla bottiglia al sito</div></div>
 <div style="font-size:13px;letter-spacing:.22em;color:#6B655B">OLIO PATRIZIA · BRAND IDENTITY</div></div>
 <div class="g" style="grid-template-columns:1.35fr .65fr">
-{cell('Bottiglia · fronte e retro',bottle_front()+bottle_back(),'Vetro scuro contro la luce, tappo terracotta. Davanti: logo, oliva, annata. Dietro: Patrizia che racconta, poi le diciture obbligatorie (origine da definire).')}
+{cell('Bottiglia · fronte e retro',bottle_front()+bottle_back(),'Vetro trasparente, l’olio in vista, tappo di legno. Etichetta calce: logo in verticale, denominazione, 100% italiano, Patrizia che assaggia. Dietro: il suo racconto e le diciture obbligatorie.')}
 <div style="display:grid;gap:20px">{cell('Latta',tin(),'Per i formati grandi: tutta terracotta con il pattern Oliveto.')}</div>
 </div>
 <div class="g" style="grid-template-columns:1.2fr 1fr">
