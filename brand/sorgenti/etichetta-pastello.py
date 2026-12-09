@@ -106,9 +106,9 @@ def label_a_full(uid='af', base=1125.7):
         g += txt(l, 330, 120 + i * 56, 46, V, 500, 3)
     g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{V}" stroke-width="3"/>'
     g += txt('100% ITALIANO', 330, 410, 36, V, 500, 3)
-    vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(os.path.join(ILL, 'patrizia-olive.svg')).read()).group(1).split()]
-    w = 350; k = w / vb[2]
-    g += ill('patrizia-olive', 318, base - (vb[3] - 4) * k, w, uid=uid + 'p', col=V)   # base del disegno = base del logo
+    vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(os.path.join(ILL, 'patrizia-mani.svg')).read()).group(1).split()]
+    w = 356; k = w / vb[2]
+    g += ill('patrizia-mani', 310, base - (vb[3] - 4) * k, w, uid=uid + 'p', col=V)   # base del disegno = base del logo
     return g
 
 def label_b(uid='b'):

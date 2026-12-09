@@ -191,13 +191,14 @@ def _versa_logo():
         open(os.path.join(OUT, nm + '.svg'), 'w').write(svgs)
 _versa_logo()
 
-# 9. Patrizia con le olive tra le mani: illustrazione fornita, vettorializzata da trace-patrizia-olive.py.
-# Linea pulita, senza effetto pastello, come il disegno originale.
-_bb, _d = open(os.path.join(os.path.dirname(__file__), 'patrizia-olive.path')).read().split('\n', 1)
-_x0, _y0, _x1, _y1 = [float(v) for v in _bb.split()]
-_pad = 4
-_vb = f'{_x0 - _pad:.1f} {_y0 - _pad:.1f} {_x1 - _x0 + 2 * _pad:.1f} {_y1 - _y0 + 2 * _pad:.1f}'
-for nm, col in (('patrizia-olive', '#1C1C17'), ('patrizia-olive-calce', '#F3EEE3')):
-    open(os.path.join(OUT, nm + '.svg'), 'w').write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{_vb}" width="560" height="{560 * (_y1 - _y0 + 2 * _pad) / (_x1 - _x0 + 2 * _pad):.0f}">'
-        f'<path d="{_d}" fill="{col}" fill-rule="evenodd"/></svg>')
+# 9. Illustrazioni fornite di Patrizia con le olive, vettorializzate da trace-patrizia-olive.py:
+#    patrizia-olive (linea pulita, mani unite davanti) e patrizia-mani (tratto a pastello, olive nei palmi).
+for _name in ('patrizia-olive', 'patrizia-mani'):
+    _bb, _d = open(os.path.join(os.path.dirname(__file__), _name + '.path')).read().split('\n', 1)
+    _x0, _y0, _x1, _y1 = [float(v) for v in _bb.split()]
+    _pad = 4
+    _vb = f'{_x0 - _pad:.1f} {_y0 - _pad:.1f} {_x1 - _x0 + 2 * _pad:.1f} {_y1 - _y0 + 2 * _pad:.1f}'
+    for nm, col in ((_name, '#1C1C17'), (_name + '-calce', '#F3EEE3')):
+        open(os.path.join(OUT, nm + '.svg'), 'w').write(
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{_vb}" width="560" height="{560 * (_y1 - _y0 + 2 * _pad) / (_x1 - _x0 + 2 * _pad):.0f}">'
+            f'<path d="{_d}" fill="{col}" fill-rule="evenodd"/></svg>')
