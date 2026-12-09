@@ -72,7 +72,6 @@ def label_a(uid='a', pat_y=725):
     Il fondo resta libero per la quantità (500 ml ℮), che viene aggiunta in stampa."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
     g += logo(46, 70, 1060, T, rot=True)
-    g += ill('versa-logo', 320, 80, 330, uid=uid + 'v')
     g += ill('patrizia', 262, pat_y, 420, uid=uid + 'p')
     return g
 
