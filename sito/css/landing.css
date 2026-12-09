@@ -221,17 +221,9 @@ h1 span,h2 span{font-weight:300}
   .vals li:nth-child(3),.steps li:nth-child(3){transition-delay:.3s}
   .steps li:nth-child(2) .ico path,.steps li:nth-child(2) .ico rect{transition-delay:.4s}
   .steps li:nth-child(3) .ico path,.steps li:nth-child(3) .ico rect{transition-delay:.55s}
-  /* bollino vegano: piccolo rimbalzo e foglia mossa dal vento */
-  .vegan .badge{transform:scale(.6);opacity:0;transition:transform .7s cubic-bezier(.34,1.56,.64,1) .1s,opacity .4s .1s}
-  .vegan.in .badge{transform:none;opacity:1}
-  .vegan.in .badge .leaf{animation:foglia 1.6s ease-in-out .7s both;transform-origin:30% 95%}
-  @keyframes foglia{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-3deg)}}
   /* tabella: righe una dopo l'altra */
   .nutri tbody tr{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
   .nutri.in tbody tr{opacity:1;transform:none}
-  /* illustrazione: si svela dal basso verso l'alto */
-  .intro img{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1) .15s}
-  .intro.in img{clip-path:inset(0 0 0 0)}
   /* foto "Solo olive": parallasse */
   .split .photo img{transform:translate3d(0,var(--py,0px),0) scale(1.14);will-change:transform}
 }
