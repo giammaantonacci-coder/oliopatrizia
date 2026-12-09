@@ -23,8 +23,10 @@ def logo(x, y, w, fg, rot=False, evo_gap=0):
                 f'translate({-LOGO_VB[0]} {-LOGO_VB[1] - LOGO_VB[3]})">{body}</g>')
     return f'<g transform="translate({x} {y}) scale({s:.5f}) translate({-LOGO_VB[0]} {-LOGO_VB[1]})">{body}</g>'
 
-def ill(name, x, y, w, calce=False, uid=''):
+def ill(name, x, y, w, calce=False, uid='', col=None):
     src = open(os.path.join(ILL, f'{name}{"-calce" if calce else ""}.svg')).read()
+    if col:
+        src = src.replace('#1C1C17', col)
     vb = re.search(r'viewBox="([^"]+)"', src).group(1)
     vw, vh = [float(v) for v in vb.split()[2:]]
     inner = re.search(r'<svg[^>]*>(.*)</svg>', src, re.S).group(1)
@@ -93,16 +95,17 @@ def olive_lines(cx, cy, rx, ry, deg, col, n=7, sw=7):
         out += '<path d="M' + ' L'.join(f'{px:.1f} {py:.1f}' for px, py in pts) + f'" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round"/>'
     return out
 
-def label_a_full(uid='af', olive_cy=924):
-    """A completa: logo verticale verde oliva, denominazione e origine a destra,
-    in basso un'oliva astratta di linee curve con la base allineata al logo. Senza quantità e senza annata."""
+def label_a_full(uid='af', pat_y=748):
+    """A completa: logo verticale verde oliva, denominazione di vendita e origine a destra (Reg. UE 2022/2104,
+    L. 9/2013: origine nel campo visivo principale, x-height >= 1,2 mm), in basso Patrizia con le olive nelle mani unite,
+    base allineata al logo. Quantità nominale da aggiungere in stampa nello stesso campo visivo della denominazione."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
     g += logo(64, 70, 1060, V, rot=True, evo_gap=90)
     for i, l in enumerate(['OLIO', 'EXTRA', 'VERGINE', 'DI OLIVA']):
         g += txt(l, 330, 120 + i * 56, 46, V, 500, 3)
     g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{V}" stroke-width="3"/>'
     g += txt('100% ITALIANO', 330, 410, 36, V, 500, 3)
-    g += olive_lines(482, olive_cy, 150, 200, 12, V)
+    g += ill('patrizia-olive', 296, pat_y, 396, uid=uid + 'p', col=V)
     return g
 
 def label_b(uid='b'):
