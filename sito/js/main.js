@@ -6,7 +6,8 @@
     burger.addEventListener('click', function () {
       var open = body.classList.toggle('menu-open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      burger.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+      var en = document.documentElement.lang === 'en';
+      burger.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Chiudi il menu') : (en ? 'Open menu' : 'Apri il menu'));
       var top = document.querySelector('.top');
       if (top) document.documentElement.style.setProperty('--hh', top.offsetHeight + 'px');
     });

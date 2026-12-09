@@ -1,5 +1,12 @@
 {
   "routes": [
-    { "src": "/", "dest": "/landing.html" }
+    {
+      "src": "/",
+      "dest": "/landing.html"
+    },
+    {
+      "src": "/en",
+      "dest": "/en.html"
+    }
   ]
 }
