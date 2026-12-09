@@ -72,10 +72,7 @@ def label_a(uid='a', pat_y=725):
     Il fondo resta libero per la quantità (500 ml ℮), che viene aggiunta in stampa."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
     g += logo(46, 70, 1060, T, rot=True)
-    g += txt('100% ITALIANO', 330, 122, 36, T, 500, 3)
-    g += f'<line x1="330" y1="152" x2="640" y2="152" stroke="{T}" stroke-width="3"/>'
-    g += txt('Raccolta 2026', 330, 204, 34, K, 300)
-    g += ill('versa-sul-pane', 380, 250, 260, uid=uid + 'v')
+    g += ill('versa-logo', 320, 80, 330, uid=uid + 'v')
     g += ill('patrizia', 262, pat_y, 420, uid=uid + 'p')
     return g
 

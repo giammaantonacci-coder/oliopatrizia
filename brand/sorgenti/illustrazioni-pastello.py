@@ -1,6 +1,6 @@
 # Olio Patrizia - crayon line illustrations (hand-coded paths + grain filter)
 import os, re, math
-OUT = os.path.join(os.path.dirname(__file__), 'ill')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sito', 'assets', 'img', 'ill')
 os.makedirs(OUT, exist_ok=True)
 
 def filt(fid, seed=3, wob=2.6, grain=True):
@@ -158,3 +158,35 @@ for nm, col in (('patrizia', '#1C1C17'), ('patrizia-calce', '#F3EEE3')):
         f'<clipPath id="pc"><rect x="190" y="0" width="1100" height="1600"/></clipPath></defs>'
         f'<g filter="url(#cp)"><g fill="{col}" clip-path="url(#pc)">{body}</g>'
         f'<g fill="none" stroke="{col}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">{add}</g></g></svg>')
+
+# 8. la bottiglia del logo che versa sul pane ---------------------------------
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from brand import bottle_paths as _bp
+def _versa_logo():
+    body_label, olive = _bp(0, simple=True)
+    th = math.radians(-120); s = 0.15
+    R = lambda x, y: (x * math.cos(th) - y * math.sin(th), x * math.sin(th) + y * math.cos(th))
+    base = (159, 0); mouth_l = (150, -846)
+    # posizione: la bocca della bottiglia sta sopra il centro del pane
+    mx, my = R(mouth_l[0] - base[0], mouth_l[1] - base[1])
+    tx, ty = 124 - s * mx, 108 - s * my         # bocca a (124, 108)
+    rot = f'translate({tx:.1f} {ty:.1f}) scale({s}) rotate(-120) translate({-base[0]} {-base[1]})'
+    sw = 5 / s
+    bottle = (f'<g transform="{rot}" fill="none" stroke="#1C1C17" stroke-width="{sw:.1f}" stroke-linecap="round" stroke-linejoin="round">'
+              f'<path d="{body_label}"/><path d="{olive}"/></g>')
+    bread = [
+        'M40 250 C34 226 50 204 80 200 C96 186 128 182 150 192 C178 186 214 196 222 220 C232 246 214 266 186 266 L70 266 C50 266 42 260 40 250',
+        'M56 248 C54 232 66 218 86 216 C100 204 126 202 146 210 C170 204 198 212 204 228 C210 242 200 252 186 252 L70 252',
+        'M84 236 L90 233', 'M176 230 L183 233', 'M150 244 L156 243', 'M104 246 L108 246',
+        'M124 114 C123 140 122 175 124 206',      # filo d'olio
+        'M110 207 C116 213 132 213 138 207',     # pozza sul pane
+    ]
+    paths = ''.join(f'<path d="{d}"/>' for d in bread)
+    for nm, col in (('versa-logo', '#1C1C17'), ('versa-logo-calce', '#F3EEE3')):
+        svgs = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 0 280 280" width="560" height="560">'
+                f'<defs>{filt("cversalogo")}</defs><g filter="url(#cversalogo)">'
+                f'{bottle.replace("#1C1C17", col)}'
+                f'<g fill="none" stroke="{col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{paths}</g></g></svg>')
+        open(os.path.join(OUT, nm + '.svg'), 'w').write(svgs)
+_versa_logo()
