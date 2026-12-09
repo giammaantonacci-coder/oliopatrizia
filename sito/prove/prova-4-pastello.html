@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova 4 · Pastello — Olio Patrizia</title>
+<style>
+@font-face{font-family:SG;src:url(../assets/fonts/sg300.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:SG;src:url(../assets/fonts/sg400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:SG;src:url(../assets/fonts/sg500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:CB;src:url(../assets/fonts/cb400.woff2) format('woff2');font-display:swap}
+:root{--w:#fff;--k:#141414;--y:#F7B52C;--yl:#FAC85A;--b:#1C93D6;--bl:#3FA6E0;--g:#1E5B3F;--t:#C9502C;--kr:#CDA978;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:300 18px/1.55 SG,system-ui,sans-serif;color:var(--k);background:var(--w)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.script{font-family:CB,cursive;font-weight:400;line-height:.95}
+h1,h2,h3{font-weight:300;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(40px,5.6vw,78px)}
+h2{font-size:clamp(32px,4vw,56px)}
+h3{font-size:22px;font-weight:400}
+.btn{display:inline-block;background:var(--t);color:#fff;text-decoration:none;font:400 16px SG;padding:11px 22px;border-radius:30px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.k{background:var(--k)}
+.lnk{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.small{font-size:15px}
+.wrap{padding:0 var(--pad)}
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);position:sticky;top:0;background:#fff;z-index:9}
+header img{height:40px}
+header nav{display:flex;gap:28px;font-size:15px}
+header nav a{text-decoration:none}
+header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.burger{display:none;background:none;border:0;width:34px;height:24px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:2px;background:var(--k)}
+.burger i:nth-child(1){top:4px}.burger i:nth-child(2){top:12px}.burger i:nth-child(3){top:20px}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:30px var(--pad) 70px}
+.hero p{max-width:440px;margin:22px 0 30px}
+.hero .ph{position:relative}
+.hero .ph img.photo{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero .ph .doodle{position:absolute;left:-60px;bottom:-30px;width:190px;transform:rotate(-8deg)}
+/* yellow cards */
+.yel{background:var(--y);padding:70px var(--pad)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--yl);border-radius:22px;padding:34px 28px 30px;text-align:center}
+.card img{width:170px;height:170px;margin:0 auto 14px}
+.card p{font-size:15px;margin:10px 0 16px}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split>*{min-height:560px}
+.split .photo{background:#e9e4dc center/cover;display:flex;align-items:flex-end;padding:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6d665c}
+.panel{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px var(--pad)}
+.panel.b{background:var(--b)} .panel.g{background:var(--g);color:#fff} .panel.k{background:var(--k);color:#fff}
+.panel .script{font-size:clamp(56px,7vw,104px);margin-bottom:18px}
+.panel p{max-width:420px;margin:0 auto 26px;font-size:16px}
+.num{font-family:CB;font-size:44px;border:3px solid currentColor;border-radius:50%;width:62px;height:62px;display:grid;place-items:center;margin-bottom:18px}
+/* strip */
+.strip{padding:90px var(--pad);text-align:center}
+.strip .row{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,48px);margin-top:46px;flex-wrap:wrap}
+.strip .row img{width:clamp(110px,14vw,190px)}
+/* green w/ bottle */
+.gb{background:var(--g);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:80px var(--pad)}
+.gb .script{font-size:clamp(60px,8vw,120px)}
+.gb .arrow{width:220px;margin:6px 0 10px;filter:invert(1)}
+.gb img.photo{border-radius:20px;aspect-ratio:1;object-fit:cover}
+.gb h2{margin:10px 0 8px}
+/* patrizia */
+.pat{display:grid;grid-template-columns:.8fr 1fr;align-items:center;gap:50px;padding:90px var(--pad)}
+.pat img{width:min(380px,100%);margin:0 auto}
+.pat p{margin:20px 0 26px;max-width:470px}
+/* kraft */
+.kraft{background:var(--kr);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:80px var(--pad)}
+.kraft .box{aspect-ratio:1.25;border:2px dashed rgba(255,255,255,.6);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
+.kraft .box img.inv{filter:invert(1);width:46%}
+.kraft .box .script{font-size:44px}
+.kraft p{max-width:430px;margin:14px 0 24px}
+/* footer */
+footer{background:var(--k);color:#fff;padding:70px var(--pad) 40px}
+footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+footer .script{font-size:clamp(48px,6vw,84px)}
+footer nav{display:grid;gap:8px;font-size:15px}
+footer nav a{text-decoration:none}
+footer .bot{margin-top:60px;display:flex;justify-content:space-between;font-size:13px;opacity:.7;flex-wrap:wrap;gap:10px}
+footer img{height:38px;filter:brightness(0) invert(1)}
+/* note for the prova */
+.note{position:fixed;right:14px;bottom:14px;background:#141414;color:#fff;font-size:12px;padding:8px 12px;border-radius:8px;z-index:20}
+@media (max-width:900px){
+  header nav{display:none}.burger{display:block}
+  header img{height:32px}
+  .hero,.gb,.pat,.kraft{grid-template-columns:1fr}
+  .hero{padding-top:10px}
+  .hero .ph{order:-1}
+  .hero .ph .doodle{left:auto;right:-6px;bottom:-40px;width:120px}
+  .cards{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .split>*{min-height:380px}
+  .split.rev .photo{order:2}
+  .pat img{width:260px}
+  .gb .arrow{width:150px}
+}
+</style>
+</head>
+<body>
+<div class="note">Prova 4 · Pastello</div>
+<header>
+  <a href="#"><img src="../assets/img/logo-terracotta.svg" alt="Olio Patrizia"></a>
+  <nav><a href="#">L'olio</a><a href="#">La terra</a><a href="#">Patrizia</a><a href="#">Bottega</a><a href="#" class="btn">Ordina</a></nav>
+  <button class="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>L'olio che<br>ha un nome.</h1>
+    <p>Extravergine pugliese, raccolta 2026. Ulivi storti, terra rossa, una persona che assaggia ogni annata prima di imbottigliarla.</p>
+    <a class="btn" href="#">Ordina l'annata →</a>
+  </div>
+  <div class="ph">
+    <img class="photo" src="../assets/img/bottiglia.jpg" alt="Bottiglia di Olio Patrizia su un muretto, con uliveti sullo sfondo">
+    <img class="doodle" src="../assets/img/ill/rametto.svg" alt="">
+  </div>
+</section>
+
+<section class="yel">
+  <div class="cards">
+    <div class="card"><img src="../assets/img/ill/bottiglia-olive.svg" alt=""><h3>La bottiglia</h3><p>500 ml in vetro chiaro.<br>Per la tavola di tutti i giorni.</p><a class="lnk" href="#">Ordina</a></div>
+    <div class="card"><img src="../assets/img/ill/latta-rametto.svg" alt=""><h3>La latta</h3><p>3 litri, al riparo dalla luce.<br>Per chi lo finisce in fretta.</p><a class="lnk" href="#">Ordina</a></div>
+    <div class="card"><img src="../assets/img/ill/cassetta-olive.svg" alt=""><h3>La cassetta</h3><p>Sei bottiglie, spedite insieme.<br>Per casa, o da dividere.</p><a class="lnk" href="#">Scegli la tua</a></div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="photo">Foto · Patrizia tra gli ulivi, luce del mattino</div>
+  <div class="panel b">
+    <div class="num">1</div>
+    <div class="script">Pane e olio</div>
+    <p>Una fetta di pane, un filo d'olio, un pizzico di sale. Se l'olio è buono, non serve altro.</p>
+    <a class="btn" href="#">Assaggialo</a>
+  </div>
+</section>
+
+<section class="strip">
+  <h2>Dall'albero alla tavola.</h2>
+  <div class="row">
+    <img src="../assets/img/ill/ulivo.svg" alt="Ulivo">
+    <img src="../assets/img/ill/cassetta-olive.svg" alt="Cassetta di olive">
+    <img src="../assets/img/ill/bottiglia-olive.svg" alt="Bottiglia">
+    <img src="../assets/img/ill/versa-sul-pane.svg" alt="Olio versato sul pane">
+    <img src="../assets/img/ill/pane-e-olio.svg" alt="Pane e olio">
+  </div>
+</section>
+
+<section class="gb">
+  <div>
+    <div class="script">Raccolta 2026</div>
+    <svg class="arrow" viewBox="0 0 220 70" aria-hidden="true"><path d="M6 50 C40 10 120 4 150 30 C166 44 150 62 136 52 C124 42 150 22 206 30 M190 18 L208 30 L192 42" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>L'olio nuovo è arrivato.</h2>
+    <p class="small">Verde, amaro, piccante in gola. Si raccoglie una volta l'anno: quando finisce, finisce.</p>
+    <p style="margin-top:26px"><a class="btn" href="#">Prendilo finché c'è</a></p>
+  </div>
+  <img class="photo" src="../assets/img/bottiglia-dettaglio.jpg" alt="Dettaglio dell'etichetta di Olio Patrizia">
+</section>
+
+<section class="pat">
+  <img src="../assets/img/ill/patrizia.svg" alt="Patrizia che annusa un rametto d'ulivo">
+  <div>
+    <h2>Un olio,<br>una persona.</h2>
+    <p>Patrizia pota, raccoglie, porta le olive al frantoio e assaggia prima di imbottigliare. Se un'annata non la convince, non esce.</p>
+    <a class="lnk" href="#">Chi è Patrizia →</a>
+  </div>
+</section>
+
+<section class="kraft">
+  <div class="box">
+    <img class="inv" src="../assets/img/ill/versa-sul-pane.svg" alt="">
+    <div class="script">olio Patrizia</div>
+    <div class="small">Foto · la scatola di spedizione in cartone, stampa bianca</div>
+  </div>
+  <div>
+    <h2>Arriva a casa, intero.</h2>
+    <p>Cartone spesso, bottiglie ferme, nessuna sorpresa. Spedizione in tutta Italia in 2–4 giorni.</p>
+    <a class="btn k" href="#">Come si ordina</a>
+  </div>
+</section>
+
+<footer>
+  <div class="top">
+    <div><div class="script">Pane e olio.<br>Il resto viene dopo.</div></div>
+    <nav><a href="#">L'olio</a><a href="#">La terra</a><a href="#">Patrizia</a><a href="#">Bottega</a><a href="#">Instagram</a><a href="#">ciao@oliopatrizia.it</a></nav>
+  </div>
+  <div class="bot"><img src="../assets/img/logo-terracotta.svg" alt="Olio Patrizia"><span>Puglia · [P. IVA]</span></div>
+</footer>
+</body>
+</html>
