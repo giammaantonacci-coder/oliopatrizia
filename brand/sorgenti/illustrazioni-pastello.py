@@ -12,7 +12,7 @@ def filt(fid, seed=3, wob=2.6, grain=True):
             f'<feDisplacementMap in="SourceGraphic" in2="n" scale="{wob}" xChannelSelector="R" yChannelSelector="G" result="d"/>'
             f'{g}</filter>')
 
-def svg(name, paths, vb='0 0 300 300', sw=5, color='#141414', fills=(), w=600):
+def svg(name, paths, vb='0 0 300 300', sw=5, color='#1C1C17', fills=(), w=600):
     fid = 'c' + re.sub(r'\W', '', name)
     body = ''.join(f'<path d="{d}"/>' for d in paths)
     fb = ''.join(f'<path d="{d}" fill="{c}" stroke="none"/>' for d, c in fills)
@@ -21,6 +21,8 @@ def svg(name, paths, vb='0 0 300 300', sw=5, color='#141414', fills=(), w=600):
          f'<defs>{filt(fid)}</defs><g filter="url(#{fid})">{fb}'
          f'<g fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{body}</g></g></svg>')
     open(os.path.join(OUT, name + '.svg'), 'w').write(s)
+    if color == '#1C1C17':
+        open(os.path.join(OUT, name + '-calce.svg'), 'w').write(s.replace('#1C1C17', '#F3EEE3'))
     return s
 
 def oval(cx, cy, rx, ry, a=0):
@@ -134,3 +136,12 @@ bowl = [
 svg('pane-e-olio', bowl)
 
 print(sorted(os.listdir(OUT)))
+
+# Patrizia (from the vectorised drawing) in both colours
+src = open(os.path.join(os.path.dirname(__file__), 'patrizia-src.svg')).read()
+ds = re.findall(r' d="([^"]+)"', src)
+for nm, col in (('patrizia', '#1C1C17'), ('patrizia-calce', '#F3EEE3')):
+    body = ''.join(f'<path d="{x}"/>' for x in ds)
+    open(os.path.join(OUT, nm + '.svg'), 'w').write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1328 1528" width="560" height="644"><defs>{filt("cp", seed=5, wob=9)}</defs>'
+        f'<g filter="url(#cp)" fill="{col}">{body}</g></svg>')
