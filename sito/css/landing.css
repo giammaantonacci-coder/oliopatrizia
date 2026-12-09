@@ -122,3 +122,15 @@ h1 span,h2 span{font-weight:300}
   .split .photo{min-height:0;aspect-ratio:1086/1448}
 }
 .panel .btn{align-self:flex-start}
+
+/* prezzi */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);max-width:1200px;margin:0 auto}
+.pcard{background:var(--c);border-radius:var(--r);padding:clamp(26px,3vw,44px)}
+.pcard .sub{font-size:15px;margin:6px 0 22px;opacity:.8}
+.pcard ul{list-style:none;border-top:1.5px solid var(--v)}
+.pcard li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid rgba(47,59,36,.3)}
+.pcard li b{display:block;font:600 clamp(17px,1.5vw,21px)/1.2 Unbounded,sans-serif;text-transform:uppercase}
+.pcard li span{font-size:15px;opacity:.8}
+.pcard li em{display:inline-block;font:600 10px/1 Unbounded,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--v);color:var(--c);border-radius:20px;padding:6px 10px;margin-left:10px;font-style:normal;vertical-align:2px}
+.pcard .pr{font:300 clamp(24px,2.4vw,34px)/1 Unbounded,sans-serif;letter-spacing:-.02em}
+@media (max-width:820px){.prices{grid-template-columns:1fr}.pcard li{gap:12px}.pcard li em{margin:8px 0 0;display:table}}
