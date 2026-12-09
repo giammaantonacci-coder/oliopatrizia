@@ -199,42 +199,38 @@ OLV_ERASE = ('M110 250 L600 250 L616 380 L734 384 L734 494 L676 494 L640 494 L63
 # Mani unite, palmi in su verso chi guarda (come un'offerta): dita in alto, pollici in fuori,
 # le olive raccolte davanti ai palmi. Coordinate locali: 0,0 = centro in basso tra i polsi.
 def _hand():
-    tips = [(-38, -150), (-74, -184), (-110, -186), (-142, -160)]     # mignolo -> indice
-    valleys = [(-56, -120), (-92, -128), (-126, -122)]
-    d = 'M-14 0 C -16 -50, -20 -100, -24 -128'
-    pts = [(-24, -128)]
-    seq = []
-    for i, (tx, ty) in enumerate(tips):
-        seq.append((tx, ty))
-        if i < 3:
-            seq.append(valleys[i])
-    prev = (-24, -128)
-    for j, (x, y) in enumerate(seq):
-        if j % 2 == 0:   # salita alla punta del dito e discesa
-            d += f' C {prev[0]-2} {y-26}, {x-8} {y-26}, {x} {y}' if False else f' C {prev[0]} {y-24}, {x-14} {y-24}, {x-16} {y+4}'
-        else:
-            d += f' L {x} {y}'
-        prev = (x - 16, y + 4) if j % 2 == 0 else (x, y)
-    d += ' C -164 -130, -168 -108, -166 -92'                                    # lato dell'indice
-    d += ' C -186 -106, -214 -122, -226 -110 C -236 -98, -214 -76, -186 -50'    # pollice
-    d += ' C -170 -34, -158 -16, -154 4'                                        # polso, lato esterno
-    seps = [f'M{x} {y} C {x+1} {y+14}, {x+1} {y+26}, {x} {y+38}' for x, y in valleys]
-    return [d] + seps
+    """Mano sinistra a coppa vista di fronte: dita corte che si piegano verso il centro, pollice
+    alzato sul lato, polso stretto (le due mani insieme fanno un tulipano). 0,0 = tra i polsi."""
+    fingers = [(-20, -122), (-50, -140), (-80, -144), (-110, -130)]    # (centro, punta) dal mignolo all'indice
+    valleys = [-94, -102, -100]
+    hw, lean = 14, 7
+    d = 'M-2 40 L-2 0 C -3 -36, -5 -66, -6 -94'
+    outline = [(-2, 0)]
+    for k, (cx, ty) in enumerate(fingers):
+        xr, xl = cx + hw, cx - hw
+        d += f' L {xr + lean:.0f} {ty + 14} C {xr + lean:.0f} {ty - 9}, {xl + lean:.0f} {ty - 9}, {xl + lean:.0f} {ty + 14}'
+        nv = valleys[k] if k < 3 else -96
+        d += f' L {xl} {nv}'
+        outline += [(xr + lean, ty - 6), (xl + lean, ty - 6)]
+    d += ' C -134 -60, -126 -22, -96 0 L -96 40'                                     # lato esterno, polso
+    thumb = 'M-128 -62 C -148 -74, -158 -102, -154 -124 C -150 -142, -132 -142, -130 -124 C -130 -108, -128 -98, -125 -90'
+    return [d, thumb], outline
 mirror = lambda d: re.sub(r'(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)', lambda m: f'{-float(m.group(1)):g} {m.group(2)}', d)
-HANDS = _hand() + [mirror(x) for x in _hand()] + [
-    'M14 0 C 18 30, 22 60, 26 90', 'M154 4 C 158 36, 162 64, 166 90',          # avambraccio dell'altra mano
-    'M8 30 C 60 46, 120 46, 172 30',                                            # suo polsino
-]
-HSIL = ('M-160 30 L-240 -110 L-150 -210 L0 -200 L150 -210 L240 -110 L160 30 Z')
+_hp, _ho = _hand()
+HANDS = _hp + [mirror(x) for x in _hp] + ['M4 64 C 40 76, 76 76, 104 64']          # polsino dell'altra mano
+HT = 'translate(305 734) scale(1.32)'
+_pts = [(-96, 0), (-136, -70)] + _ho[::-1] + [(-x, y) for x, y in _ho] + [(136, -70), (96, 0)]
+HFRONT = 'M-96 40 ' + ' '.join(f'L{x:.0f} {y + 10:.0f}' for x, y in _pts) + ' L96 40 Z'
+HSIL = 'M-110 50 L-190 -100 L-170 -160 L0 -240 L170 -160 L190 -100 L110 50 Z'
 OLV_FIX = [
     'M658 378 C 664 390, 664 402, 658 412 C 654 418, 654 424, 658 430 C 663 438, 662 450, 656 458 C 648 468, 650 490, 662 512',  # labbra chiuse
 ]
-HT = 'translate(366 796) scale(1.32)'   # il polso sinistro entra nel polsino
 def _olives():
     import random
     rnd = random.Random(11)
     spots = []
-    rows = [(-20, [-90, -54, -18, 18, 54, 90]), (-50, [-72, -36, 0, 36, 72]), (-80, [-54, -18, 18, 54]), (-108, [-18, 18])]
+    rows = [(-150, [-90, -54, -18, 18, 54, 90]), (-182, [-72, -36, 0, 36, 72]), (-212, [-54, -18, 18, 54]),
+            (-240, [-18, 18])]
     for cy, xs in rows:
         for cx in xs:
             spots.append((cx + rnd.uniform(-3, 3), cy + rnd.uniform(-3, 3), rnd.choice([-40, -25, 25, 40])))
@@ -257,9 +253,9 @@ for nm, col in (('patrizia-olive', '#1C1C17'), ('patrizia-olive-calce', '#F3EEE3
         f'<mask id="pmo" maskUnits="userSpaceOnUse" x="-100" y="0" width="1700" height="1600">'
         f'<rect x="-100" y="0" width="1700" height="1600" fill="#fff"/><path d="{OLV_ERASE}" fill="#000"/><path d="{HSIL}" transform="{HT}" fill="#000"/></mask>'
         f'<mask id="hmo" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="400"><rect x="-300" y="-300" width="600" height="400" fill="#fff"/>'
-        f'<g fill="#000" stroke="#000" stroke-width="14">{ol.replace("<path", "<path fill=\"none\"")}{of}</g></mask></defs>'
+        f'<path d="{HFRONT}" fill="#000"/></mask></defs>'
         f'<g filter="url(#cpo)"><g mask="url(#pmo)"><g fill="{col}" clip-path="url(#pco)">{body}</g></g>'
         f'<g fill="none" stroke="{col}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">{add}'
-        f'<g transform="{HT}" stroke-width="{30/1.32:.1f}" mask="url(#hmo)">' + ''.join(f'<path d="{x}"/>' for x in HANDS) + '</g></g>'
-        f'<g transform="{HT}"><g fill="none" stroke="{col}" stroke-width="9" stroke-linecap="round">{ol}</g>'
-        f'<g fill="{col}">{of}</g></g></g></svg>')
+        f'<g transform="{HT}" stroke-width="{30/1.32:.1f}">' + ''.join(f'<path d="{x}"/>' for x in HANDS) + '</g></g>'
+        f'<g transform="{HT}"><g mask="url(#hmo)"><g fill="none" stroke="{col}" stroke-width="9" stroke-linecap="round">{ol}</g>'
+        f'<g fill="{col}">{of}</g></g></g></g></svg>')
