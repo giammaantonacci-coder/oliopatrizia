@@ -137,11 +137,24 @@ svg('pane-e-olio', bowl)
 
 print(sorted(os.listdir(OUT)))
 
-# Patrizia (from the vectorised drawing) in both colours
+# Patrizia (from the vectorised drawing) in both colours.
+# The source drawing was cropped at x=160 (elbow) and x=1328 (hair): the hard edges are clipped away
+# and the elbow and the hair are completed with strokes of the same weight.
 src = open(os.path.join(os.path.dirname(__file__), 'patrizia-src.svg')).read()
 ds = re.findall(r' d="([^"]+)"', src)
+PAT_ADD = [
+    # elbow: closes the forearm (cut at y~924) with the underside of the arm (cut at y~1397)
+    'M186 908 C 90 960, 0 1070, -22 1180 C -40 1290, 50 1384, 186 1398',
+    # hair, outer contour: from the cut at the shoulder down behind the back
+    'M1290 630 C 1390 700, 1450 880, 1440 1040 C 1432 1170, 1390 1270, 1300 1316',
+    # hair, inner strand that ends inside the lock
+    'M1296 1132 C 1352 1168, 1386 1214, 1398 1262',
+]
 for nm, col in (('patrizia', '#1C1C17'), ('patrizia-calce', '#F3EEE3')):
     body = ''.join(f'<path d="{x}"/>' for x in ds)
+    add = ''.join(f'<path d="{x}"/>' for x in PAT_ADD)
     open(os.path.join(OUT, nm + '.svg'), 'w').write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1328 1528" width="560" height="644"><defs>{filt("cp", seed=5, wob=9)}</defs>'
-        f'<g filter="url(#cp)" fill="{col}">{body}</g></svg>')
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 40 1560 1500" width="560" height="538"><defs>{filt("cp", seed=5, wob=9)}'
+        f'<clipPath id="pc"><rect x="190" y="0" width="1100" height="1600"/></clipPath></defs>'
+        f'<g filter="url(#cp)"><g fill="{col}" clip-path="url(#pc)">{body}</g>'
+        f'<g fill="none" stroke="{col}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">{add}</g></g></svg>')

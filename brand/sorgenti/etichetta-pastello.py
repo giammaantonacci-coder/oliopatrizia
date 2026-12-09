@@ -30,11 +30,39 @@ def ill(name, x, y, w, calce=False, uid=''):
     inner = inner.replace(fid, fid + uid)
     return f'<svg x="{x}" y="{y}" width="{w}" height="{w*vh/vw:.1f}" viewBox="{vb}" overflow="visible">{inner}</svg>'
 
-def txt(t, x, y, size, fill, w=400, ls=0, anchor='start', fam='Space Grotesk'):
-    return (f'<text x="{x}" y="{y}" font-family="{fam}" font-weight="{w}" font-size="{size}" '
-            f'letter-spacing="{ls}" fill="{fill}" text-anchor="{anchor}">{t}</text>')
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+FONTDIR = os.path.join(BR, '..', 'sito', 'assets', 'fonts')
+_F = {}
+def _font(w):
+    path = {300: 'sg300.woff2', 400: 'sg400.woff2', 500: 'sg500.woff2', 'E': '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'}[w]
+    if w not in _F:
+        f = TTFont(path if path.startswith('/') else os.path.join(FONTDIR, path))
+        _F[w] = (f, f.getGlyphSet(), f.getBestCmap(), f['head'].unitsPerEm, f['hmtx'])
+    return _F[w]
 
-E = '<tspan font-family="DejaVu Sans">℮</tspan>'
+def txt(t, x, y, size, fill, w=400, ls=0, anchor='start'):
+    """Testo convertito in tracciati (Space Grotesk; il segno ℮ da DejaVu Sans): pronto per la stampa."""
+    runs, width = [], 0
+    for ch in t:
+        f, gs, cmap, upm, hmtx = _font('E' if ch == '℮' else w)
+        g = cmap.get(ord(ch))
+        if g is None:
+            continue
+        k = size / upm
+        runs.append((gs, g, width, k))
+        width += hmtx[g][0] * k + ls
+    width -= ls if runs else 0
+    x0 = x - (width if anchor == 'end' else width / 2 if anchor == 'middle' else 0)
+    d = ''
+    for gs, g, off, k in runs:
+        pen = SVGPathPen(gs)
+        gs[g].draw(TransformPen(pen, (k, 0, 0, -k, x0 + off, y)))
+        d += pen.getCommands()
+    return f'<path d="{d}" fill="{fill}"/>'
+
+E = '℮'
 
 ARROW = ('<path d="M6 50 C40 10 120 4 150 30 C166 44 150 62 136 52 C124 42 150 22 206 30 M190 18 L208 30 L192 42" '
          'fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
@@ -49,7 +77,7 @@ def label_a(uid='a'):
     g += txt('100% ITALIANO', 330, 410, 36, T, 500, 3)
     g += txt('Raccolta 2026', 330, 462, 34, K, 300)
     g += ill('rametto', 470, 470, 200, uid=uid + 'r')
-    g += ill('patrizia', 300, 700, 380, uid=uid + 'p')
+    g += ill('patrizia', 262, 760, 420, uid=uid + 'p')
     g += f'<line x1="150" y1="1270" x2="260" y2="1270" stroke="{T}" stroke-width="3"/>'
     g += txt(f'500 ml {E}', 350, 1282, 36, T, 500, 1, 'middle')
     g += f'<line x1="440" y1="1270" x2="550" y2="1270" stroke="{T}" stroke-width="3"/>'
