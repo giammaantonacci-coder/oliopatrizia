@@ -83,10 +83,18 @@ for k, t in T.items():
     s = sub1(s, r'\n</main>', faq + '\n</main>')
     s = sub1(s, r'(<li><a href="#ordina">[^<]*</a></li>)', lambda m: m.group(1) + f'<li><a href="#faq">{t["faq_nav"]}</a></li>')
 
-    # 6. Footer verde con logo grande da margine a margine
-    s = sub1(s, r'<footer class="foot">', '<footer class="foot fv">')
-    s = sub1(s, r'(<div class="cols">\s*)<a href="[^"]+"><img src="assets/img/logo-patrizia-latta.svg"[^>]*></a>\s*',
-             lambda m: '<img class="biglogo" src="assets/img/logo-patrizia-latta-crema.svg" alt="Patrizia" width="1200" height="311" loading="lazy">\n  ' + m.group(1))
+    # 6. Footer verde editoriale (come la prima prova, senza colonna lingua: resta il FAB)
+    F = dict(it=('Dalla terra di Puglia<br>alla vostra tavola.', 'Contatti', 'Informazioni',
+                 ['Informazioni aziendali', 'Condizioni di vendita', 'Privacy'], 'in preparazione'),
+             en=('From the land of Apulia<br>to your table.', 'Contact', 'Information',
+                 ['Company information', 'Terms of sale', 'Privacy'], 'coming soon'))[k]
+    soon = ''.join(f'<li><span class="soon">{x} <em>· {F[4]}</em></span></li>' for x in F[3])
+    foot = (f'<footer class="foot fv">\n  <p class="claim rv">{F[0]}</p>\n'
+            f'  <img class="biglogo" src="assets/img/logo-patrizia-latta-crema.svg" alt="Patrizia" width="1200" height="311" loading="lazy">\n'
+            f'  <div class="fcols">\n    <div><p class="lab">{F[1]}</p><ul><li><a href="{WA}">WhatsApp · +39 328 399 4438</a></li></ul></div>\n'
+            f'    <div><p class="lab">{F[2]}</p><ul>{soon}</ul></div>\n  </div>\n'
+            f'  <p class="credit">Designed by <a href="https://gianmarcoantonaccidesigner.it" target="_blank" rel="noopener">Gianmarco Antonacci</a></p>\n</footer>')
+    s = sub1(s, r'<footer class="foot">.*?</footer>', foot)
 
     # FAB lingua tra le pagine di prova; script del selettore
     if not LIVE:
