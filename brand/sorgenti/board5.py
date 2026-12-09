@@ -17,8 +17,8 @@ cl=''.join(f'<div style="padding:14px 0;border-top:1px solid {P}"><div style="fo
 si=['olive','raccolta','frantoio','annata','profumo','piccante','amaro','verde','oggi','qui','mano','terra','tavola','pane','assaggia','senti']
 no=['eccellenza','nettare','oro verde','tradizione secolare','prodotto','top','premium','artigianale (senza dire perché)','genuino','sapori di una volta','made in Italy','food lover']
 chip=lambda w,bg,fg:f'<span style="display:inline-block;background:{bg};color:{fg};border-radius:22px;padding:6px 14px;margin:0 6px 8px 0;font-size:14px">{w}</span>'
-ex=[('Sito · prima schermata','Scopri l’eccellenza del nostro olio extravergine, frutto di una tradizione secolare.','L’olio che ha un nome. Olive di [regione], raccolte a [mese] e frante entro [24 ore].'),
-    ('Retro dell’etichetta','Prodotto di alta qualità ottenuto da olive selezionate.','Ciao, sono Patrizia. Queste olive le abbiamo raccolte a [mese 2026] a [luogo]. Senti l’erba e il carciofo? È l’olio nuovo.'),
+ex=[('Sito · prima schermata','Scopri l’eccellenza del nostro olio extravergine, frutto di una tradizione secolare.','L’olio che ha un nome. Olive di Puglia, raccolte a [mese] e frante entro [24 ore].'),
+    ('Retro dell’etichetta','Prodotto di alta qualità ottenuto da olive selezionate.','Ciao, sono Patrizia. Queste olive le abbiamo raccolte a [mese 2026] in Puglia, a [paese]. Senti l’erba e il carciofo? È l’olio nuovo.'),
     ('Post Instagram','Il nostro oro verde è finalmente disponibile! 🫒✨ #evo #madeinitaly','Stamattina il frantoio, stasera pane e olio. L’annata 2026 è pronta: verde, piccante, viva.'),
     ('Email di spedizione','Il suo ordine è stato spedito. Grazie per averci scelto.','La tua bottiglia è partita. Arriva in [2–3] giorni: tienila al buio e lontano dai fornelli.'),
     ('Pagina non trovata','Errore 404. La pagina richiesta non esiste.','Questa pagina è finita come l’olio dell’anno scorso. Torna alla bottega.')]
