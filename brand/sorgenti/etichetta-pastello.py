@@ -1,0 +1,128 @@
+"""Etichette Olio Patrizia nello stile a pastello: tre proposte, piatte e sulla bottiglia.
+Uso: python3 brand/sorgenti/etichetta-pastello.py  -> brand/etichetta/*.svg e etichette.html (da renderizzare)
+"""
+import os, re
+HERE = os.path.dirname(os.path.abspath(__file__))
+BR = os.path.dirname(HERE)
+OUT = os.path.join(BR, 'etichetta'); os.makedirs(OUT, exist_ok=True)
+ILL = os.path.join(BR, '..', 'sito', 'assets', 'img', 'ill')
+T, V, O, C, P, K = '#9C4A2C', '#2F3B24', '#B08A2E', '#F3EEE3', '#D9CFBD', '#1C1C17'
+LW, LH = 700, 1330                       # etichetta 70 x 133 mm (1 unità = 0,1 mm)
+
+logo_src = open(os.path.join(BR, 'logo', 'logo-terracotta.svg')).read()
+LOGO_VB = (-6, -880, 5083, 1141)
+LOGO_PATHS = re.findall(r'<path [^>]*?/>|<path [^>]*?></path>', logo_src)
+
+def logo(x, y, w, fg, rot=False):
+    s = w / LOGO_VB[2]
+    body = ''.join(LOGO_PATHS).replace('#9C4A2C', fg)
+    if rot:   # verticale, si legge dall'alto in basso
+        return (f'<g transform="translate({x} {y}) rotate(90) scale({s:.5f}) '
+                f'translate({-LOGO_VB[0]} {-LOGO_VB[1] - LOGO_VB[3]})">{body}</g>')
+    return f'<g transform="translate({x} {y}) scale({s:.5f}) translate({-LOGO_VB[0]} {-LOGO_VB[1]})">{body}</g>'
+
+def ill(name, x, y, w, calce=False, uid=''):
+    src = open(os.path.join(ILL, f'{name}{"-calce" if calce else ""}.svg')).read()
+    vb = re.search(r'viewBox="([^"]+)"', src).group(1)
+    vw, vh = [float(v) for v in vb.split()[2:]]
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', src, re.S).group(1)
+    fid = re.search(r'filter id="([^"]+)"', inner).group(1)
+    inner = inner.replace(fid, fid + uid)
+    return f'<svg x="{x}" y="{y}" width="{w}" height="{w*vh/vw:.1f}" viewBox="{vb}" overflow="visible">{inner}</svg>'
+
+def txt(t, x, y, size, fill, w=400, ls=0, anchor='start', fam='Space Grotesk'):
+    return (f'<text x="{x}" y="{y}" font-family="{fam}" font-weight="{w}" font-size="{size}" '
+            f'letter-spacing="{ls}" fill="{fill}" text-anchor="{anchor}">{t}</text>')
+
+E = '<tspan font-family="DejaVu Sans">℮</tspan>'
+
+ARROW = ('<path d="M6 50 C40 10 120 4 150 30 C166 44 150 62 136 52 C124 42 150 22 206 30 M190 18 L208 30 L192 42" '
+         'fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+
+def label_a(uid='a'):
+    """A · Classica: la struttura della tua foto (logo verticale, testi a destra), disegni a pastello."""
+    g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
+    g += logo(46, 70, 1060, T, rot=True)
+    for i, l in enumerate(['OLIO', 'EXTRA', 'VERGINE', 'DI OLIVA']):
+        g += txt(l, 330, 120 + i * 56, 46, T, 500, 3)
+    g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{T}" stroke-width="3"/>'
+    g += txt('100% ITALIANO', 330, 410, 36, T, 500, 3)
+    g += txt('Raccolta 2026', 330, 462, 34, K, 300)
+    g += ill('rametto', 470, 470, 200, uid=uid + 'r')
+    g += ill('patrizia', 300, 700, 380, uid=uid + 'p')
+    g += f'<line x1="150" y1="1270" x2="260" y2="1270" stroke="{T}" stroke-width="3"/>'
+    g += txt(f'500 ml {E}', 350, 1282, 36, T, 500, 1, 'middle')
+    g += f'<line x1="440" y1="1270" x2="550" y2="1270" stroke="{T}" stroke-width="3"/>'
+    return g
+
+def label_b(uid='b'):
+    """B · Patrizia: calce, logo orizzontale in alto, Patrizia grande al centro, fascia ocra in basso."""
+    g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
+    g += logo(60, 80, 580, T)
+    g += txt('OLIO EXTRA VERGINE DI OLIVA', 350, 290, 30, K, 500, 3, 'middle')
+    g += txt('100% italiano', 350, 336, 30, K, 300, 0, 'middle')
+    g += ill('patrizia', 110, 400, 480, uid=uid + 'p')
+    g += txt('raccolta 2026', 120, 440, 30, T, 500)
+    g += f'<g transform="translate(150 462) rotate(52) scale(.55)">{ARROW.format(c=K)}</g>'
+    g += f'<rect y="1150" width="{LW}" height="{LH-1150}" fill="{O}"/>'
+    g += txt('olio nuovo · Puglia', 60, 1252, 32, K, 500, 1)
+    g += txt(f'500 ml {E}', 640, 1252, 32, K, 500, 1, 'end')
+    return g
+
+def label_c(uid='c'):
+    """C · Ocra: etichetta piena color ocra, ulivo storto a pastello, logo in inchiostro."""
+    g = f'<rect width="{LW}" height="{LH}" fill="{O}"/>'
+    g += logo(60, 80, 580, K)
+    g += f'<line x1="60" y1="270" x2="640" y2="270" stroke="{K}" stroke-width="3"/>'
+    g += txt('OLIO EXTRA VERGINE DI OLIVA', 60, 326, 30, K, 500, 3)
+    g += txt('100% italiano · raccolta 2026', 60, 372, 30, K, 300)
+    g += ill('ulivo', 80, 400, 560, uid=uid + 'u')
+    g += ill('bottiglia-olive', 420, 900, 200, uid=uid + 'b') if False else ''
+    g += f'<line x1="60" y1="1200" x2="640" y2="1200" stroke="{K}" stroke-width="3"/>'
+    g += txt('Pane e olio. Il resto viene dopo.', 60, 1262, 28, K, 300)
+    g += txt(f'500 ml {E}', 640, 1262, 30, K, 500, 1, 'end')
+    return g
+
+LABELS = [('a-classica', 'A · Classica', label_a), ('b-patrizia', 'B · Patrizia', label_b), ('c-ocra', 'C · Ocra', label_c)]
+
+BOT = 'M112 92 L168 92 L168 150 Q168 168 186 182 Q222 208 222 262 L222 612 Q222 630 204 630 L76 630 Q58 630 58 612 L58 262 Q58 208 94 182 Q112 168 112 150 Z'
+def bottle(label, uid, w=300):
+    lw = 156; lh = lw * LH / LW
+    return f'''<svg viewBox="0 0 280 650" width="{w}" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="oil{uid}" x1="0" x2="1"><stop offset="0" stop-color="#8E7413"/><stop offset=".45" stop-color="#C9A21E"/><stop offset="1" stop-color="#806810"/></linearGradient>
+<linearGradient id="gl{uid}" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".22"/></linearGradient>
+<linearGradient id="sh{uid}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+<clipPath id="bc{uid}"><path d="{BOT}"/></clipPath></defs>
+<path d="{BOT}" fill="#EEEAE0"/><g clip-path="url(#bc{uid})"><path d="M40 176 Q140 170 240 176 L240 650 L40 650 Z" fill="url(#oil{uid})"/></g>
+<path d="{BOT}" fill="url(#gl{uid})" stroke="#BDB49E" stroke-width="1.5"/><rect x="74" y="230" width="8" height="40" rx="4" fill="#fff" opacity=".35"/>
+<rect x="116" y="92" width="48" height="24" fill="#D9C29A"/><path d="M104 40 Q104 22 122 22 L158 22 Q176 22 176 40 L176 96 L104 96 Z" fill="#C79E6C"/><path d="M104 84 L176 84" stroke="#B48A5A" stroke-width="2"/>
+<svg x="62" y="{612-lh-8:.1f}" width="{lw}" height="{lh:.1f}" viewBox="0 0 {LW} {LH}">{label}</svg>
+<rect x="62" y="{612-lh-8:.1f}" width="{lw}" height="{lh:.1f}" fill="url(#sh{uid})"/>
+</svg>'''
+
+def flat(label, w=420):
+    return f'<svg viewBox="0 0 {LW} {LH}" width="{w}" xmlns="http://www.w3.org/2000/svg">{label}</svg>'
+
+FONTS = '../../sito/assets/fonts'
+head = f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Etichette Olio Patrizia</title><style>
+@font-face{{font-family:Unbounded;src:url({FONTS}/unb500.woff2);font-weight:500}}
+@font-face{{font-family:'Space Grotesk';src:url({FONTS}/sg300.woff2);font-weight:300}}
+@font-face{{font-family:'Space Grotesk';src:url({FONTS}/sg400.woff2);font-weight:400}}
+@font-face{{font-family:'Space Grotesk';src:url({FONTS}/sg500.woff2);font-weight:500}}
+body{{margin:0;background:#fff;font:300 18px 'Space Grotesk';color:{K}}}
+.wrap{{padding:60px 70px}} h1{{font:500 44px Unbounded;margin:0 0 6px;letter-spacing:-.02em}}
+.grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}}
+.col h2{{font:500 22px Unbounded;margin:0 0 4px}} .col p{{margin:0 0 20px;font-size:15px;min-height:44px}}
+.pair{{display:flex;gap:18px;align-items:flex-end;background:#F6F3EC;border-radius:18px;padding:28px 22px}}
+.pair svg{{display:block;box-shadow:0 1px 0 rgba(0,0,0,.04)}}
+</style></head><body><div class="wrap"><h1>Etichetta · tre proposte</h1><div>Fronte, 70 × 133 mm. Illustrazioni a pastello, Unbounded e Space Grotesk, colori del brand.</div><div class="grid">'''
+DESC = {'a-classica': 'La struttura della tua foto: logo verticale, testi a destra, Patrizia in basso.',
+        'b-patrizia': 'Patrizia protagonista al centro, logo in alto, fascia ocra con il formato.',
+        'c-ocra': 'Etichetta piena color ocra con l’ulivo storto: si riconosce da lontano.'}
+cols = ''
+for key, name, fn in LABELS:
+    lab = fn(key[0])
+    open(os.path.join(OUT, f'etichetta-{key}.svg'), 'w').write(flat(lab, LW))
+    cols += f'<div class="col"><h2>{name}</h2><p>{DESC[key]}</p><div class="pair">{flat(fn(key[0] + "f"), 230)}{bottle(fn(key[0] + "b"), key[0], 190)}</div></div>'
+open(os.path.join(OUT, 'etichette.html'), 'w').write(head + cols + '</div></div></body></html>')
+print('ok')
