@@ -206,6 +206,8 @@ h1 span,h2 span{font-weight:300}
 .sw a{padding:8px 13px;border-radius:30px;text-decoration:none;color:var(--v)}
 .sw a[aria-current]{background:var(--v);color:var(--w)}
 .sw a:not([aria-current]):hover{background:rgba(47,59,36,.08)}
+/* foglia vegana: piegata dal "vento" dello scorrimento (angolo da js) */
+.vegan .badge .leaf .vento{transform-box:view-box;transform-origin:9px 45px;transform:rotate(var(--vento,0deg))}
 /* pulsante lingua fisso in basso a destra */
 .sw.fab{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:200;background:var(--w);box-shadow:0 6px 22px rgba(47,59,36,.18)}
 .sw.fab a{padding:10px 15px}
