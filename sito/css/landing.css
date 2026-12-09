@@ -200,3 +200,4 @@ h1 span,h2 span{font-weight:300}
   .menu-open{overflow:hidden}
 }
 .foot .credit{margin-top:40px;padding-top:20px;border-top:1px solid rgba(47,59,36,.18);font-size:13px;opacity:.65}
+.foot .credit a{text-decoration:underline;text-underline-offset:3px}.foot .credit a:hover{opacity:1;text-decoration-thickness:2px}
