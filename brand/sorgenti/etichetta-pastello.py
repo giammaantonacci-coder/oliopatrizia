@@ -13,9 +13,11 @@ logo_src = open(os.path.join(BR, 'logo', 'logo-terracotta.svg')).read()
 LOGO_VB = (-6, -880, 5083, 1141)
 LOGO_PATHS = re.findall(r'<path [^>]*?/>|<path [^>]*?></path>', logo_src)
 
-def logo(x, y, w, fg, rot=False):
+def logo(x, y, w, fg, rot=False, evo_gap=0):
     s = w / LOGO_VB[2]
     body = ''.join(LOGO_PATHS).replace('#9C4A2C', fg)
+    if evo_gap:   # più respiro tra "Patrizia" ed "evo"
+        body = body.replace('translate(4241.4,250.9)', f'translate(4241.4,{250.9 + evo_gap})')
     if rot:   # verticale, si legge dall'alto in basso
         return (f'<g transform="translate({x} {y}) rotate(90) scale({s:.5f}) '
                 f'translate({-LOGO_VB[0]} {-LOGO_VB[1] - LOGO_VB[3]})">{body}</g>')
@@ -75,17 +77,32 @@ def label_a(uid='a', pat_y=725):
     g += ill('patrizia', 262, pat_y, 420, uid=uid + 'p')
     return g
 
-def label_a_full(uid='af', pat_y=725):
-    """A completa: logo verticale, denominazione e origine a destra, rametto, Patrizia allineata alla base del logo.
-    Senza quantità (aggiunta in stampa) e senza annata."""
+def olive_lines(cx, cy, rx, ry, deg, col, n=7, sw=7):
+    """Oliva astratta: contorni curvi concentrici, aperti e sfalsati, con la forma dell'oliva del logo."""
+    import math
+    a = math.radians(deg); out = ''
+    for i in range(n):
+        f = 1 - i * 0.135
+        ox, oy = i * 4.5, -i * 7          # il centro sale un poco: le linee si addensano in basso
+        start = 200 + i * 47; span = 290 - (i % 3) * 25
+        pts = []
+        for j in range(0, 97):
+            t = math.radians(start + span * j / 96)
+            x = rx * f * math.cos(t) * (1 + 0.08 * math.sin(t)); y = ry * f * math.sin(t)
+            pts.append((cx + ox + x * math.cos(a) - y * math.sin(a), cy + oy + x * math.sin(a) + y * math.cos(a)))
+        out += '<path d="M' + ' L'.join(f'{px:.1f} {py:.1f}' for px, py in pts) + f'" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round"/>'
+    return out
+
+def label_a_full(uid='af', olive_cy=924):
+    """A completa: logo verticale verde oliva, denominazione e origine a destra,
+    in basso un'oliva astratta di linee curve con la base allineata al logo. Senza quantità e senza annata."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
-    g += logo(46, 70, 1060, T, rot=True)
+    g += logo(64, 70, 1060, V, rot=True, evo_gap=90)
     for i, l in enumerate(['OLIO', 'EXTRA', 'VERGINE', 'DI OLIVA']):
-        g += txt(l, 330, 120 + i * 56, 46, T, 500, 3)
-    g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{T}" stroke-width="3"/>'
-    g += txt('100% ITALIANO', 330, 410, 36, T, 500, 3)
-    g += ill('rametto', 450, 440, 200, uid=uid + 'r')
-    g += ill('patrizia', 262, pat_y, 420, uid=uid + 'p')
+        g += txt(l, 330, 120 + i * 56, 46, V, 500, 3)
+    g += f'<line x1="330" y1="356" x2="640" y2="356" stroke="{V}" stroke-width="3"/>'
+    g += txt('100% ITALIANO', 330, 410, 36, V, 500, 3)
+    g += olive_lines(482, olive_cy, 150, 200, 12, V)
     return g
 
 def label_b(uid='b'):
