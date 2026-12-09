@@ -18,7 +18,7 @@ si=['olive','raccolta','frantoio','annata','profumo','piccante','amaro','verde',
 no=['eccellenza','nettare','oro verde','tradizione secolare','prodotto','top','premium','artigianale (senza dire perché)','genuino','sapori di una volta','made in Italy','food lover']
 chip=lambda w,bg,fg:f'<span style="display:inline-block;background:{bg};color:{fg};border-radius:22px;padding:6px 14px;margin:0 6px 8px 0;font-size:14px">{w}</span>'
 ex=[('Sito · prima schermata','Scopri l’eccellenza del nostro olio extravergine, frutto di una tradizione secolare.','L’olio che ha un nome. Olive di Puglia, raccolte a [mese] e frante entro [24 ore].'),
-    ('Retro dell’etichetta','Prodotto di alta qualità ottenuto da olive selezionate.','Ciao, sono Patrizia. Queste olive le abbiamo raccolte a [mese 2026] in Puglia, a [paese]. Senti l’erba e il carciofo? È l’olio nuovo.'),
+    ('Retro dell’etichetta','Prodotto di alta qualità ottenuto da olive selezionate.','Olive raccolte a [mese 2026] in Puglia, a [paese]. Senti l’erba e il carciofo? È l’olio nuovo.'),
     ('Post Instagram','Il nostro oro verde è finalmente disponibile! 🫒✨ #evo #madeinitaly','Stamattina il frantoio, stasera pane e olio. L’annata 2026 è pronta: verde, piccante, viva.'),
     ('Email di spedizione','Il suo ordine è stato spedito. Grazie per averci scelto.','La tua bottiglia è partita. Arriva in [2–3] giorni: tienila al buio e lontano dai fornelli.'),
     ('Pagina non trovata','Errore 404. La pagina richiesta non esiste.','Questa pagina è finita come l’olio dell’anno scorso. Torna alla bottega.')]
@@ -31,7 +31,7 @@ body{{margin:0;background:{P};font-family:Jost;color:{K};width:1600px;padding:56
 <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:36px"><div><div style="font-family:Unbounded;font-weight:600;font-size:44px;color:{T}">Tono di voce e claim</div><div style="font-size:18px;margin-top:8px">Passo 5 · come parla Olio Patrizia</div></div>
 <div style="font-size:13px;letter-spacing:.22em;color:#6B655B">OLIO PATRIZIA · BRAND IDENTITY</div></div>
 <div class="g" style="grid-template-columns:1fr 2fr">
-{panel(lab("Chi parla",C)+f'<div style="font-family:Unbounded;font-weight:600;font-size:30px;line-height:1.2;color:{C}">Parla Patrizia, e ti dà del tu.</div><div class="t" style="color:{C}">Una persona, non un’azienda. Racconta in prima persona quello che fa e perché, senza alzare la voce. Come se ti versasse l’olio sul pane, in cucina.</div><div style="margin-top:auto;display:flex;justify-content:flex-end;margin-right:-36px;margin-bottom:-36px">'+__import__('board3').patrizia(190,C)+'</div>',T)}
+{panel(lab("Chi parla",C)+f'<div style="font-family:Unbounded;font-weight:600;font-size:30px;line-height:1.2;color:{C}">Racconta Patrizia, e ti dà del tu.</div><div class="t" style="color:{C}">Mai “io”, mai “noi”: si parla di Patrizia, delle sue olive, dell’annata. Parlano i fatti, senza alzare la voce. Come quando ti versano l’olio sul pane, in cucina.</div><div style="margin-top:auto;display:flex;justify-content:flex-end;margin-right:-36px;margin-bottom:-36px">'+__import__('board3').patrizia(190,C)+'</div>',T)}
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">{tr}</div>
 </div>
 <div class="g" style="grid-template-columns:1.25fr 1fr">
@@ -42,6 +42,6 @@ body{{margin:0;background:{P};font-family:Jost;color:{K};width:1600px;padding:56
 {panel(lab("Parole di Patrizia")+'<div>'+''.join(chip(w,V,C) for w in si)+'</div>',C)}
 {panel(lab("Parole da non usare")+'<div>'+''.join(chip(w,P,'#6B655B') for w in no)+'</div><div class="t">Sono le parole che usano tutti: non dicono niente e fanno sembrare l’olio uguale agli altri.</div>',C)}
 </div>
-{panel(lab("Prima e dopo · la stessa cosa, detta da Patrizia")+f'<div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B655B"><div></div><div>Come lo dicono tutti</div><div style="color:{T}">Come lo dice Patrizia</div></div><div>{exr}</div><div class="t" style="color:#6B655B">Tra parentesi quadre i dati da completare quando mi darai le informazioni sull’azienda.</div>',C)}
+{panel(lab("Prima e dopo · la stessa cosa, detta da Patrizia")+f'<div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6B655B"><div></div><div>Come lo dicono tutti</div><div style="color:{T}">Come lo dice Olio Patrizia</div></div><div>{exr}</div><div class="t" style="color:#6B655B">Tra parentesi quadre i dati da completare quando mi darai le informazioni sull’azienda.</div>',C)}
 </body></html>'''
 open(D+'board5.html','w').write(h)
