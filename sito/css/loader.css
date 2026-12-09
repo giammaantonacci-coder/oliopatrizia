@@ -1,0 +1,14 @@
+/* Caricamento: la bottiglia versa l'olio sulla frisella, poi la schermata scompare */
+.ld{position:fixed;inset:0;z-index:200;background:#fff;display:grid;place-items:center;align-content:center;gap:6px;transition:opacity .6s ease,visibility .6s}
+.ld.out{opacity:0;visibility:hidden}
+.ld-svg{width:min(78vw,380px);height:auto;overflow:visible}
+.ld-logo{height:30px;width:auto;opacity:0;animation:ldfade .6s ease 1.6s forwards}
+.ld-bot{transform:translate(283px,105px) rotate(0deg);animation:ldtilt 2.9s cubic-bezier(.55,0,.35,1) forwards}
+.ld-stream{stroke-dasharray:1 1;stroke-dashoffset:1;animation:ldpour 1.9s linear .75s forwards}
+.ld-pool,.ld-pool2{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);animation:ldpool 1.3s cubic-bezier(.2,.7,.3,1) 1.05s forwards}
+.ld-pool2{animation-delay:1.35s}
+@keyframes ldtilt{0%{transform:translate(283px,105px) rotate(0)}30%{transform:translate(283px,105px) rotate(-118deg)}72%{transform:translate(283px,105px) rotate(-118deg)}100%{transform:translate(283px,105px) rotate(-20deg)}}
+@keyframes ldpour{0%{stroke-dashoffset:1}28%{stroke-dashoffset:0}70%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes ldpool{to{transform:scale(1)}}
+@keyframes ldfade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ld{display:none}}
