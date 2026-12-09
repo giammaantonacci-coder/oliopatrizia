@@ -199,3 +199,4 @@ h1 span,h2 span{font-weight:300}
   .top nav ul li.wa a.btn{display:inline-flex;padding:16px 26px;font-size:14px}
   .menu-open{overflow:hidden}
 }
+.foot .credit{margin-top:40px;padding-top:20px;border-top:1px solid rgba(47,59,36,.18);font-size:13px;opacity:.65}
