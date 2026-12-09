@@ -120,7 +120,7 @@ h1 span,h2 span{font-weight:300}
   .top nav .btn{padding:11px 16px;font-size:12px}
   .intro,.tin,.split,.steps{grid-template-columns:1fr}
   .hero{display:block;min-height:0;padding:0;background:var(--v)}
-  .hero .bg{display:block;aspect-ratio:1208/1302;position:relative}
+  .hero .bg{display:block;aspect-ratio:842/887;position:relative}
   .hero::before{display:none}
   .hero .txt{padding:36px var(--pad) 56px}
   .intro img{width:min(300px,80%)}
