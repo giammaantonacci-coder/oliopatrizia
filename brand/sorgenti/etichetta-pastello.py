@@ -10,7 +10,7 @@ T, V, O, C, P, K = '#9C4A2C', '#2F3B24', '#B08A2E', '#F3EEE3', '#D9CFBD', '#1C1C
 LW, LH = 700, 1330                       # etichetta 70 x 133 mm (1 unità = 0,1 mm)
 
 logo_src = open(os.path.join(BR, 'logo', 'logo-terracotta.svg')).read()
-LOGO_VB = (-6, -880, 5083, 1141)
+LOGO_VB = tuple(float(v) for v in re.search(r'viewBox="([^"]+)"', logo_src).group(1).split())
 LOGO_PATHS = re.findall(r'<path [^>]*?/>|<path [^>]*?></path>', logo_src)
 
 def logo(x, y, w, fg, rot=False, evo_gap=0):
@@ -102,11 +102,11 @@ def label_a_full(uid='af', base=1125.7):
     base allineata al logo. Quantità nominale da aggiungere in stampa nello stesso campo visivo della denominazione."""
     g = f'<rect width="{LW}" height="{LH}" fill="{C}"/>'
     g += logo(64, 70, 1060, V, rot=True, evo_gap=90)
-    # testi nello stesso font del logo (Unbounded) in semibold; "olio" è già nel logo
-    for i, l in enumerate(['EXTRA', 'VERGINE', 'DI OLIVA']):
+    # testi nello stesso font del logo (Unbounded) in semibold; denominazione completa: il logo non dice più "olio"
+    for i, l in enumerate(['OLIO', 'EXTRA', 'VERGINE', 'DI OLIVA']):
         g += txt(l, 330, 122 + i * 58, 42, V, 'U600', 1)
-    g += f'<line x1="330" y1="300" x2="640" y2="300" stroke="{V}" stroke-width="3"/>'
-    g += txt('100% ITALIANO', 330, 352, 30, V, 'U600', 1)
+    g += f'<line x1="330" y1="358" x2="640" y2="358" stroke="{V}" stroke-width="3"/>'
+    g += txt('100% ITALIANO', 330, 410, 30, V, 'U600', 1)
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(os.path.join(ILL, 'patrizia-mani.svg')).read()).group(1).split()]
     w = 356; k = w / vb[2]
     g += ill('patrizia-mani', 310, base - (vb[3] - 4) * k, w, uid=uid + 'p', col=V)   # base del disegno = base del logo
@@ -119,7 +119,7 @@ def label_h(uid='h', base=620):
     Patrizia a destra. Le basi di testo e illustrazione stanno sulla stessa linea."""
     g = f'<rect width="{HW}" height="{HH}" fill="{C}"/>'
     g += logo(70, 74, 720, V, evo_gap=90)
-    g += txt('EXTRA VERGINE DI OLIVA', 70, 538, 40, V, 'U600', 1)
+    g += txt('OLIO EXTRA VERGINE DI OLIVA', 70, 538, 34, V, 'U600', 1)
     g += txt('100% ITALIANO', 70, base, 30, V, 'U600', 1)
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(os.path.join(ILL, 'patrizia-mani.svg')).read()).group(1).split()]
     top = 92.3                                     # cima della P di Patrizia: la testa parte da qui
@@ -151,7 +151,7 @@ def label_c(uid='c'):
     g += ill('ulivo', 80, 400, 560, uid=uid + 'u')
     g += ill('bottiglia-olive', 420, 900, 200, uid=uid + 'b') if False else ''
     g += f'<line x1="60" y1="1200" x2="640" y2="1200" stroke="{K}" stroke-width="3"/>'
-    g += txt('Pane e olio. Il resto viene dopo.', 60, 1262, 28, K, 300)
+    g += txt('Olio pugliese · raccolta 2026', 60, 1262, 28, K, 300)
     g += txt(f'500 ml {E}', 640, 1262, 30, K, 500, 1, 'end')
     return g
 

@@ -45,7 +45,7 @@ vdev=f'''<div style="display:flex;gap:26px;align-items:stretch">
 # stickers in olive shape
 def sticker(t1,t2,bg,fg):
     return f'<svg viewBox="-80 -104 160 208" width="120" style="display:block"><path d="{egg(0,0,74,98,8,k=.06)}" fill="{bg}"/><text text-anchor="middle" font-family="Unbounded" font-weight="600" fill="{fg}" transform="rotate(8)"><tspan x="0" y="-6" font-size="19">{t1}</tspan><tspan x="0" y="20" font-size="13" font-family="Jost" font-weight="500" letter-spacing="1.5">{t2}</tspan></text></svg>'
-stick=f'<div style="display:flex;gap:22px;justify-content:center;align-items:center">{sticker("2026","RACCOLTA",T,C)}{sticker("evo","ITALIANO",V,C)}{sticker("n. 001","LOTTO",O,K)}</div>'
+stick=f'<div style="display:flex;gap:22px;justify-content:center;align-items:center">{sticker("2026","RACCOLTA",T,C)}{sticker("100%","ITALIANO",V,C)}{sticker("n. 001","LOTTO",O,K)}</div>'
 # element panel
 elem=f'''<div style="display:flex;gap:30px;align-items:flex-end;justify-content:center;padding:10px 0">{osvg(170,T)}{osvg(120,V)}{osvg(120,O,False)}{osvg(80,K,True,-14)}</div>'''
 h=f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><style>@font-face{{font-family:Unbounded;font-weight:500;src:url(unb500.ttf)}}@font-face{{font-family:Unbounded;font-weight:600;src:url(unb600.ttf)}}@font-face{{font-family:Jost;font-weight:400;src:url(jost400.ttf)}}@font-face{{font-family:Jost;font-weight:500;src:url(jost500.ttf)}}
@@ -64,7 +64,7 @@ body{{margin:0;background:{P};font-family:Jost;color:{K};width:1600px;padding:56
 {panel(lab("Pattern 4 · Righe")+p4+'<div class="t">Righe larghe come una tenda al sole. Fondi, nastri, carta regalo.</div>',C,28)}
 </div>
 <div class="g" style="grid-template-columns:1fr 1fr">
-{panel(lab("Le parole in verticale")+f'{vdev}'+'<div class="t">Come “olio” nel logo, una parola girata in verticale fa da etichetta laterale: accanto a foto, prezzi, titoli di sezione.</div>',C)}
+{panel(lab("Le parole in verticale")+f'{vdev}'+'<div class="t">Come il logo in verticale sull’etichetta, una parola girata in verticale fa da etichetta laterale: accanto a foto, prezzi, titoli di sezione.</div>',C)}
 {panel(lab("Bollini a forma di oliva")+stick+'<div class="t">Annata, lotto, provenienza: piccole informazioni dentro la forma dell’oliva, da stampare come adesivi o usare sul sito.</div>',C)}
 </div></body></html>'''
 open(D+'board2.html','w').write(h)
