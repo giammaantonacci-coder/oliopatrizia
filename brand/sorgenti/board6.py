@@ -9,7 +9,7 @@ def jost(t,x,y,s,fill,w=400,ls=0,anchor='middle',extra=''):
 def unb(t,x,y,s,fill,w=600,anchor='middle'):
     return f'<text x="{x}" y="{y}" font-family="Unbounded" font-weight="{w}" font-size="{s}" fill="{fill}" text-anchor="{anchor}">{t}</text>'
 def logo_g(x,y,h,fg,evo=True,olio=True):
-    parts,W=logo_parts(evo,olio); top=-880; bottom=40+570*.37+10 if evo else 10; s=h/(bottom-top)
+    parts,W=logo_parts(evo,olio); top=-880; bottom=10; s=h/(bottom-top)
     g=''
     for k,a,b in parts:
         if k=='olio': g+=f'<path d="{a}" transform="translate({b},0)"/>'
@@ -19,7 +19,7 @@ def logo_g(x,y,h,fg,evo=True,olio=True):
     return f'<g fill="{fg}" transform="translate({x-W*s/2:.1f} {y-top*s:.1f}) scale({s:.4f})">{g}</g>', W*s
 # ---------- bottle front & back: clear glass, wooden cap, cream label (as in the reference)
 def logo_vert(X0,Y0,L,fg):
-    parts,W=logo_parts(True,True); top=-880; bottom=40+570*.37+10; s=L/W
+    parts,W=logo_parts(True,True); top=-880; bottom=10; s=L/W
     g=''
     for k,a,b in parts:
         if k=='olio': g+=f'<path d="{a}" transform="translate({b},0)"/>'
