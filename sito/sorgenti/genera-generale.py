@@ -91,7 +91,7 @@ for k, t in T.items():
                  ['Company information', 'Terms of sale', 'Privacy'], 'coming soon'))[k]
     soon = ''.join(f'<li><span class="soon">{x} <em>· {F[4]}</em></span></li>' for x in F[3])
     foot = (f'<footer class="foot fv">\n  <p class="claim rv">{F[0]}</p>\n'
-            f'  <img class="biglogo" src="assets/img/logo-patrizia-latta-crema.svg" alt="Patrizia" width="1200" height="311" loading="lazy">\n'
+            f'  <img class="biglogo" src="assets/img/logo-patrizia-crema.svg" alt="Patrizia" width="1200" height="220" loading="lazy">\n'
             f'  <div class="fcols">\n    <div><p class="lab">{F[1]}</p><ul><li><a href="{WA}">WhatsApp · +39 328 399 4438</a></li></ul></div>\n'
             f'    <div><p class="lab">{F[2]}</p><ul>{soon}</ul></div>\n  </div>\n'
             f'  <p class="credit">Designed by <a href="https://gianmarcoantonaccidesigner.it" target="_blank" rel="noopener">Gianmarco Antonacci</a></p>\n</footer>')
@@ -105,7 +105,7 @@ for k, t in T.items():
         s = sub1(s, r'<img src="assets/img/' + nome + r'\.jpg"([^>]*)>',
                  lambda m, n=nome: f'<picture><source srcset="assets/img/{n}-v2.webp" type="image/webp"><img src="assets/img/{n}-v2.jpg"{m.group(1)}></picture>')
     s = s.replace('content="assets/img/latta-mano.jpg"', 'content="assets/img/latta-studio-v2.jpg"')
-    # logo: lo stesso della latta (logo-patrizia-latta*.svg), in alto e nel footer
+    # logo: Patrizia in Unbounded (logo-patrizia*.svg), in alto e nel footer
 
     # FAB lingua tra le pagine di prova; script del selettore
     if not LIVE:

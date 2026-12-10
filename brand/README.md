@@ -9,7 +9,7 @@
 | 5 · Tono di voce e claim | `tavole/05-tono-di-voce.png` | `tono-di-voce.md` |
 | 6 · Applicazioni | `tavole/06-applicazioni.png` | |
 
-**Logo:** uno solo, “Patrizia”, identico a quello dell’etichetta della latta (la “i” è la bottiglietta con l’oliva). Lo usano sito (header e footer), social, stampa e confezioni. Niente più “olio” ed “evo” nel logo né versione compatta.
+**Logo:** uno solo, “Patrizia” in Unbounded 600, con la bottiglietta con l’oliva al posto della “i”. Lo usano sito (header e footer), social, stampa e confezioni. Niente più “olio” ed “evo” nel logo né versione compatta.
 **Colori:** terracotta #9C4A2C · verde frantoio #2F3B24 · olio nuovo #B08A2E · calce #F3EEE3 · pietra #D9CFBD · inchiostro #1C1C17
 **Caratteri:** Unbounded 500/600 (logo e titoli) · Jost 400/500 (testi)
 **Claim consigliato:** “L’olio che ha un nome.”

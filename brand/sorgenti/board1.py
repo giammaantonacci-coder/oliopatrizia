@@ -19,16 +19,16 @@ def panel(inner,bg,pad=36,style=''): return f'<div style="background:{bg};border
 icon=lambda s,simple=False: f'<div style="width:{s}px;height:{s}px;border-radius:{s*0.24:.0f}px;background:{T};display:flex;align-items:center;justify-content:center">{bottle_svg(s*0.66,C,simple=simple)}</div>'
 h=f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Jost:wght@400;500&display=swap"></head>
 <body style="margin:0;background:{P};padding:56px;font-family:Jost;color:{K};width:1600px;box-sizing:border-box">
-<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:34px"><div><div style="font-family:Unbounded;font-weight:600;font-size:40px;color:{T}">Logo e simbolo</div><div style="font-size:18px;margin-top:8px">Passo 1 · il logo della latta in vettoriale e la bottiglietta come simbolo autonomo</div></div>{lab('Olio Patrizia · brand identity')}</div>
+<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:34px"><div><div style="font-family:Unbounded;font-weight:600;font-size:40px;color:{T}">Logo e simbolo</div><div style="font-size:18px;margin-top:8px">Passo 1 · il logo in Unbounded e la bottiglietta come simbolo autonomo</div></div>{lab('Olio Patrizia · brand identity')}</div>
 <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px">
 {panel(lab('Logo principale',P)+f'<div style="display:flex;justify-content:center;padding:50px 0">{logo_svg(190,C)}</div>',T)}
 {panel(lab('Il simbolo')+f'<div style="display:flex;align-items:end;justify-content:center;gap:50px;padding:20px 0">{bottle_svg(250,T)}{bottle_svg(150,T,simple=True)}</div><div style="font-size:15px;line-height:1.5">La “i” di Patrizia diventa il segno del brand. Sull’etichetta c’è l’oliva, disegnata come una O morbida: dice subito “olio” e non “vino”, anche senza scritte. Sotto i 24&nbsp;px l’oliva diventa piena.</div>',C)}
 </div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px">
-{panel(lab('Positivo')+f'<div style="padding:30px 0">{logo_svg(64,T)}</div>',C)}
-{panel(lab('Su verde',P)+f'<div style="padding:30px 0">{logo_svg(64,C)}</div>',V)}
-{panel(lab('Su olio nuovo',K)+f'<div style="padding:30px 0">{logo_svg(64,K)}</div>',O)}
-{panel(lab('Inchiostro, un colore',P)+f'<div style="padding:30px 0">{logo_svg(64,C)}</div>',K)}
+{panel(lab('Positivo')+f'<div style="padding:30px 0">{logo_svg(50,T)}</div>',C)}
+{panel(lab('Su verde',P)+f'<div style="padding:30px 0">{logo_svg(50,C)}</div>',V)}
+{panel(lab('Su olio nuovo',K)+f'<div style="padding:30px 0">{logo_svg(50,K)}</div>',O)}
+{panel(lab('Inchiostro, un colore',P)+f'<div style="padding:30px 0">{logo_svg(50,C)}</div>',K)}
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;margin-top:20px">
 {panel(lab('Sigillo')+f'<div style="display:flex;justify-content:center">{seal(220)}</div><div style="font-size:14px">Per collarino, chiusura della scatola, adesivi.</div>',C)}
@@ -38,6 +38,6 @@ h=f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><link rel="styl
 </div>
 <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:20px">
 {panel(lab('Area di rispetto e dimensione minima')+f'<div style="display:flex;align-items:center;gap:60px"><div style="position:relative;padding:44px;border:1.5px dashed {T}">{logo_svg(80,T)}<span style="position:absolute;left:0;top:0;width:44px;height:44px;background:rgba(156,74,44,.15)"></span></div><div style="display:flex;flex-direction:column;gap:16px">{logo_svg(28,T)}<div style="font-size:14px">Minimo: 28&nbsp;px di altezza (12&nbsp;mm in stampa). Spazio libero attorno: quanto la larghezza della bottiglietta.</div></div></div>',C)}
-{panel(lab('Come sulla latta')+f'<div style="display:flex;align-items:center;gap:40px;padding:20px 0">{logo_svg(60,T)}</div><div style="font-size:14px">Un solo logo: “Patrizia”, lo stesso dell’etichetta della latta. Sito, social, stampa e confezioni usano sempre questo, per dare coerenza.</div>',C)}
+{panel(lab('Un solo logo')+f'<div style="display:flex;align-items:center;gap:40px;padding:20px 0">{logo_svg(60,T)}</div><div style="font-size:14px">“Patrizia” in Unbounded, con la bottiglietta al posto della “i”. Sito, social, stampa e confezioni usano sempre questo, per dare coerenza.</div>',C)}
 </div></body></html>'''
 open('/tmp/claude-0/s/748581466097/scratchpad/bi/board1.html','w').write(h)

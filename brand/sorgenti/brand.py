@@ -85,37 +85,10 @@ if __name__=='__main__':
     open(D+'t.html','w').write(h)
 
 # ------------------------------------------------------------------
-# Logo e simbolo come sulla latta (sostituiscono quelli costruiti col font).
-# Tracciato da sito/assets/img/logo-patrizia-latta.svg, portato nel sistema
-# di coordinate di sopra: linea di base y=0, cima della bottiglia y=-880.
-import re as _re
-_LATTA = D + '../../sito/assets/img/logo-patrizia-latta.svg'
-_d = _re.search(r' d="([^"]+)"', open(_LATTA).read()).group(1)
-_SUBS = [x for x in _re.split(r'(?=M)', _d.strip()) if x.strip()]
-_BASE, _TOP, _X0 = 930.0, 14.0, 27.0
-_K = 880.0 / (_BASE - _TOP)
-def _tx(sp, dx=0.0):
-    nums = iter(_re.findall(r'[A-Z]|-?\d+\.?\d*', sp)); out = []
-    for t in nums:
-        if t.isalpha(): out.append(t); continue
-        x = (float(t) - _X0) * _K + dx; y = (float(next(nums)) - _BASE) * _K
-        out.append('%.1f %.1f' % (x, y))
-    return ' '.join(out)
-# indici dei sottotracciati: 6 bottiglia, 8 etichetta, 11 oliva, 12 foro dell'oliva
-_BOT = (6, 8, 11, 12)
-_BX0 = 2756.0
-LOGO_D = ''.join(_tx(s) for s in _SUBS)
-LOGO_W = (3620.0 - _X0) * _K
+# Un solo logo: "Patrizia" in Unbounded 600 con la bottiglietta al posto della "i"
+# (niente "olio" ed "evo").
+_old_logo_parts, _old_logo_svg = logo_parts, logo_svg
 def logo_parts(evo=True, olio=True, track=-12):
-    # un solo logo: "Patrizia" come sulla latta (niente "olio" ed "evo")
-    return [('b', LOGO_D, 0)], LOGO_W
-def bottle_paths(x0=0, simple=False):
-    idx = _BOT[:-1] if simple else _BOT        # simple: oliva piena
-    dx = -(_BX0 - _X0) * _K + x0 + 8
-    return ''.join(_tx(_SUBS[i], dx) for i in idx), ''
-BW = (3044.0 - _BX0) * _K + 16
+    return _old_logo_parts(False, False, track)
 def logo_svg(h=80, fg=T, evo=True, olio=True):
-    top, bottom = -880, 14
-    H = bottom - top
-    return (f'<svg role="img" aria-label="Patrizia" viewBox="-6 {top} {LOGO_W+12:.0f} {H}" height="{h}" width="{h*(LOGO_W+12)/H:.1f}" '
-            f'xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0"><path d="{LOGO_D}" fill="{fg}" fill-rule="evenodd"></path></svg>')
+    return _old_logo_svg(h, fg, False, False).replace('aria-label="Olio Patrizia evo"', 'aria-label="Patrizia"')
